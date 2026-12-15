@@ -955,6 +955,22 @@
         .gap-table .answer-input { min-width: 110px; width: 130px; }
         .tg-cta { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 14px; padding: 10px; border-radius: 8px; background: rgba(34,158,217,.1); color: var(--link-color); text-decoration: none; font-size: 14px; }
         .tg-cta:hover { text-decoration: underline; }
+        /* Phones & small tablets (site responsiveness, 2026-12-15) */
+        @media (max-width: 600px) {
+            .header { padding: 10px 10px; }
+            .header-left { gap: 10px; min-width: 0; }
+            .header-right { gap: 8px; }
+            .ielts-logo { height: 24px; }
+            .ielts-wordmark { font-size: 22px; }
+            .telegram-link { font-size: 0; gap: 0; }
+            .telegram-link svg { width: 24px; height: 24px; }
+            .timer-container { gap: 6px; }
+            .timer-display { min-width: 48px; font-size: 15px; }
+            .timer-controls { gap: 6px; }
+            .nav-arrows { right: 10px; bottom: 90px; opacity: .85; }
+            .nav-arrow { width: 40px; height: 40px; font-size: 18px; }
+            .footer__deliverButton___3FM07 { min-width: 0; padding: 8px 10px; font-size: 14px; gap: 6px; margin-right: 10px; }
+        }
 
         /* ===== Listening additions ===== */
         body:not(.show-transcript) .listening-panels .transcript-panel,
