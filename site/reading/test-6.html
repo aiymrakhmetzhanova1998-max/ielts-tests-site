@@ -1,0 +1,1573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reading Test 6</title>
+<style>
+        /* CSS Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            /* LIGHT MODE COLORS (DEFAULT) */
+            --bg-color: #ffffff;
+            --text-color: #000000; /* Changed to black for text */
+            --header-bg: #ffffff;
+            --border-color: #e0e0e0;
+            --panel-bg: #ffffff;
+            --question-bg: #ffffff;
+            --input-bg: #ffffff;
+            --input-border: #bfbfbf;
+            --input-focus: #3581d8;
+            --correct-color: #28a745;
+            --incorrect-color: #dc3545;
+            --highlight-bg: #ffff00;
+            --modal-bg: #ffffff;
+            --nav-bg: #ffffff;
+            --resizer-bg: #f0f0f0;
+            --part-header-bg: #f1f2ec;
+            --timer-bg: #f0f0f0;
+            --link-color: #1e88e5;
+            --shadow-color: rgba(0,0,0,0.1);
+            --table-border: #ddd;
+            --table-header-bg: #007bff;
+            --table-cell-bg: #fafafa;
+            --drop-zone-bg: #f9f9f9;
+            --drag-item-bg: #ffffff;
+            --logo-brightness: 1;
+        }
+        
+        [data-theme="dark"] {
+            /* DARK MODE COLORS (ONLY APPLIED WHEN TOGGLED) */
+            --bg-color: #1a1a1a;
+            --text-color: #e0e0e0;
+            --header-bg: #2d2d2d;
+            --border-color: #444444;
+            --panel-bg: #2d2d2d;
+            --question-bg: #333333;
+            --input-bg: #3a3a3a;
+            --input-border: #555555;
+            --input-focus: #4a90e2;
+            --correct-color: #2ecc71;
+            --incorrect-color: #e74c3c;
+            --highlight-bg: #ffeb3b;
+            --modal-bg: #2d2d2d;
+            --nav-bg: #2d2d2d;
+            --resizer-bg: #444444;
+            --part-header-bg: #3a3a3a;
+            --timer-bg: #444444;
+            --link-color: #64b5f6;
+            --shadow-color: rgba(0,0,0,0.3);
+            --table-border: #555;
+            --table-header-bg: #0056b3;
+            --table-cell-bg: #3a3a3a;
+            --drop-zone-bg: #3a3a3a;
+            --drag-item-bg: #444444;
+            --logo-brightness: 0;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.4;
+            font-size: 16px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        
+        /* Header Styles */
+        .header {
+            background-color: var(--header-bg);
+            padding: 12px 20px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            height: 60px;
+            transition: all 0.3s;
+        }
+        
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .ielts-logo {
+            height: 30px;
+            width: auto;
+            filter: brightness(var(--logo-brightness, 1));
+        }
+        
+        .telegram-link {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+            color: var(--link-color);
+            font-weight: bold;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+        
+        .telegram-link:hover {
+            text-decoration: underline;
+        }
+        
+        /* Timer Container */
+        .timer-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--text-color);
+        }
+        
+        .timer-display {
+            font-weight: 600;
+            min-width: 60px;
+        }
+        
+        .timer-controls {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .timer-controls button,
+        .dark-mode-btn {
+            background: var(--timer-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.2s;
+        }
+        
+        .timer-controls button:hover,
+        .dark-mode-btn:hover {
+            background: var(--border-color);
+            transform: scale(1.05);
+        }
+        
+        .timer-controls button svg,
+        .dark-mode-btn svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--text-color);
+            transition: fill 0.3s;
+        }
+        
+        /* Main Container */
+        .main-container {
+            margin-top: 60px;
+            display: flex;
+            flex-direction: column;
+            background: var(--bg-color);
+            height: calc(100vh - 60px);
+            position: relative;
+        }
+        
+        .panels-container {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+        
+        .passage-panel,
+        .questions-panel {
+            flex: 1;
+            padding: 20px 20px 100px;
+            overflow-y: auto;
+            min-width: 200px;
+            background-color: var(--panel-bg);
+            transition: background-color 0.3s;
+        }
+        
+        .questions-panel {
+            border-left: 1px solid var(--border-color);
+        }
+        
+        /* Resizer */
+        .resizer {
+            width: 10px;
+            cursor: col-resize;
+            background-color: var(--resizer-bg);
+            background-image: url('data:image/svg+xml;charset=UTF-8,<svg xmlns="http://www.w3.org/2000/svg" width="10" height="30" viewBox="0 0 10 30"><path d="M4 11h2v2H4zM4 15h2v2H4zM4 19h2v2H4z" fill="%23888"/></svg>');
+            background-repeat: no-repeat;
+            background-position: center;
+            flex-shrink: 0;
+            flex-grow: 0;
+            transition: background-color 0.3s;
+        }
+        
+        [data-theme="dark"] .resizer {
+            background-image: url('data:image/svg+xml;charset=UTF-8,<svg xmlns="http://www.w3.org/2000/svg" width="10" height="30" viewBox="0 0 10 30"><path d="M4 11h2v2H4zM4 15h2v2H4zM4 19h2v2H4z" fill="%23aaa"/></svg>');
+        }
+        
+        /* Passage Content */
+        .text-center {
+            text-align: center;
+        }
+        
+        .reading-passage h4 {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            text-align: center;
+            color: var(--text-color);
+        }
+        
+        .reading-passage p {
+            margin-bottom: 1.2em;
+            color: var(--text-color);
+        }
+        
+        .reading-passage strong {
+            color: var(--text-color);
+        }
+        
+        /* Question Styles */
+        .question {
+            margin-bottom: 40px;
+        }
+        
+        .question-prompt {
+            margin-bottom: 20px;
+        }
+        
+        .question-prompt p {
+            margin-bottom: 10px;
+            color: var(--text-color);
+        }
+        
+        .question ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .question ul li {
+            margin-bottom: 5px;
+            color: var(--text-color);
+        }
+        
+        /* Answer Inputs */
+        .answer-input {
+            border: 1px solid var(--input-border);
+            border-radius: 4px;
+            background-color: var(--input-bg);
+            padding: 2px 8px;
+            font-size: 16px;
+            text-align: left;
+            font-weight: 700;
+            margin-right: 6px;
+            margin-left: 6px;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.3s, color 0.3s;
+            height: 28px;
+            min-width: 150px;
+            color: var(--text-color);
+        }
+        
+        .answer-input.active-input,
+        .answer-input:focus {
+            border-color: var(--input-focus);
+            border-width: 2px;
+            outline: none;
+        }
+        
+        .answer-input::placeholder {
+            color: var(--text-color);
+            opacity: 0.7;
+            font-weight: 700;
+            text-align: center;
+        }
+        
+        .answer-input.correct {
+            border-color: var(--correct-color);
+            background-color: rgba(40, 167, 69, 0.1);
+        }
+        
+        .answer-input.incorrect {
+            border-color: var(--incorrect-color);
+            background-color: rgba(220, 53, 69, 0.1);
+            color: var(--text-color);
+        }
+        
+        /* Part Header */
+        .part-header {
+            background-color: var(--part-header-bg);
+            padding: 15px 20px;
+            border: 1px solid var(--border-color);
+            text-align: left;
+            margin: 10px 20px;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+        
+        .part-header p {
+            margin: 0;
+            color: var(--text-color);
+        }
+        
+        .part-header p:first-child {
+            margin-bottom: 5px;
+        }
+        
+        /* TRUE/FALSE/NOT GIVEN Questions */
+        .tf-question {
+            margin-bottom: 25px;
+            padding: 10px 0px;
+            border-radius: 4px;
+            transition: border-color 0.3s, background-color 0.3s;
+        }
+        
+        .tf-question-line {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            padding: 5px 0px;
+            border-radius: 4px;
+        }
+        
+        .tf-question-number {
+            border: 2px solid var(--border-color);
+            padding: 2px 8px;
+            margin-right: 10px;
+            border-radius: 3px;
+            font-weight: bold;
+            transition: border-color 0.3s;
+            display: inline-block;
+            background-color: var(--input-bg);
+            color: var(--text-color);
+        }
+        
+        .tf-question.active-question .tf-question-number {
+            border-color: var(--input-focus);
+        }
+        
+        .tf-question-text {
+            padding-top: 3px;
+            color: var(--text-color);
+        }
+        
+        .tf-options {
+            padding-left: 5px;
+        }
+        
+        .tf-option {
+            display: block;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            padding: 10px 12px;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+            background-color: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            margin-bottom: 5px;
+            color: var(--text-color);
+        }
+        
+        .tf-option:hover {
+            background-color: var(--part-header-bg);
+        }
+        
+        .tf-option:has(input[type="radio"]:checked) {
+            background-color: rgba(74, 144, 226, 0.2);
+            border-color: var(--input-focus);
+        }
+        
+        .tf-option.correct {
+            background-color: rgba(40, 167, 69, 0.2) !important;
+            border-color: var(--correct-color) !important;
+        }
+        
+        .tf-option.incorrect {
+            background-color: rgba(220, 53, 69, 0.2) !important;
+            border-color: var(--incorrect-color) !important;
+        }
+        
+        .tf-option input[type="radio"] {
+            margin-right: 10px;
+            transform: scale(1.2);
+            accent-color: var(--input-focus);
+        }
+        
+        /* Navigation Arrows */
+        .nav-arrows {
+            position: fixed;
+            bottom: 100px;
+            right: 20px;
+            display: flex;
+            gap: 6px;
+            z-index: 101;
+        }
+        
+        .nav-arrow {
+            width: 48px;
+            height: 48px;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            font-weight: 700;
+            color: #fff;
+            transition: transform 0.1s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 2px 6px var(--shadow-color);
+            outline: none;
+            border-radius: 50%;
+        }
+        
+        .nav-arrow.prev { background-color: #4b5563; }
+        .nav-arrow.next { background-color: #000000; }
+        
+        [data-theme="dark"] .nav-arrow.prev { background-color: #6b7280; }
+        [data-theme="dark"] .nav-arrow.next { background-color: #333333; }
+        
+        .nav-arrow:hover { transform: translateY(-1px); }
+        .nav-arrow:active { transform: translateY(0); }
+        
+        /* Bottom Navigation */
+        .nav-row {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--nav-bg);
+            padding: 0;
+            display: flex;
+            align-items: center;
+            height: 80px;
+            z-index: 100;
+            border-top: 1px solid var(--border-color);
+            transition: all 0.3s;
+        }
+        
+        .footer__questionWrapper___1tZ46 {
+            display: flex;
+            align-items: center;
+            margin-right: 20px;
+        }
+        
+        .footer__questionNo___3WNct {
+            background: none;
+            border: none;
+            padding: 10px 15px;
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-color);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: background-color 0.2s;
+            border-radius: 4px;
+        }
+        
+        .footer__questionNo___3WNct:hover {
+            background-color: var(--part-header-bg);
+        }
+        
+        .section-prefix {
+            font-size: 16px;
+            color: var(--text-color);
+        }
+        
+        .sectionNr {
+            font-size: 16px;
+            font-weight: bold;
+            color: var(--text-color);
+        }
+        
+        .attemptedCount {
+            font-size: 14px;
+            color: var(--text-color);
+            opacity: 0.7;
+            margin-left: 5px;
+            font-weight: 400;
+        }
+        
+        .footer__subquestionWrapper___9GgoP {
+            display: none;
+            gap: 2px;
+            margin-left: 10px;
+        }
+        
+        .footer__questionWrapper___1tZ46.selected .footer__subquestionWrapper___9GgoP {
+            display: flex;
+        }
+        
+        .subQuestion {
+            width: 32px;
+            height: 32px;
+            border: 1px solid var(--border-color);
+            background: var(--input-bg);
+            color: var(--text-color);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            border-radius: 2px;
+        }
+        
+        .subQuestion:hover {
+            background-color: var(--part-header-bg);
+            border-color: var(--input-focus);
+        }
+        
+        .subQuestion.answered {
+            background-color: var(--part-header-bg);
+            border-color: var(--border-color);
+        }
+        
+        .subQuestion.correct {
+            background-color: var(--correct-color);
+            color: white;
+            border-color: var(--correct-color);
+        }
+        
+        .subQuestion.incorrect {
+            background-color: var(--incorrect-color);
+            color: white;
+            border-color: var(--incorrect-color);
+        }
+        
+        .subQuestion.active {
+            background-color: var(--input-focus);
+            color: white;
+            border-color: var(--input-focus);
+        }
+        
+        /* Submit Button */
+        .footer__deliverButton___3FM07 {
+            margin-left: auto;
+            margin-right: 20px;
+            background-color: var(--part-header-bg);
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            padding: 10px 16px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: transform 0.08s ease, background-color 0.2s ease, border-color 0.2s ease;
+            min-width: 160px;
+            justify-content: center;
+            border-radius: 4px;
+        }
+        
+        .footer__deliverButton___3FM07:hover {
+            background-color: var(--border-color);
+        }
+        
+        .footer__deliverButton___3FM07:active {
+            transform: translateY(1px);
+        }
+        
+        .footer__deliverButton___3FM07:disabled {
+            background: var(--part-header-bg);
+            opacity: 0.5;
+            color: var(--text-color);
+            cursor: not-allowed;
+            border-color: var(--border-color);
+        }
+        
+        /* Hidden Class */
+        .hidden {
+            display: none !important;
+        }
+        
+        /* Context Menu */
+        .context-menu {
+            position: absolute;
+            background: var(--modal-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            box-shadow: 0 4px 12px var(--shadow-color);
+            z-index: 1000;
+            display: none;
+            min-width: 140px;
+        }
+        
+        .context-menu-item {
+            padding: 12px 16px;
+            cursor: pointer;
+            font-size: 16px;
+            border-bottom: 1px solid var(--border-color);
+            transition: background-color 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-color);
+        }
+        
+        .context-menu-item:hover {
+            background-color: var(--part-header-bg);
+        }
+        
+        .context-menu-item:last-child {
+            border-bottom: none;
+        }
+        
+        /* Highlighting */
+        .highlight {
+            background-color: var(--highlight-bg);
+            color: #000;
+        }
+        
+        .comment-highlight {
+            background-color: #90EE90;
+            position: relative;
+            cursor: help;
+            color: #000;
+        }
+        
+        /* Results Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(17, 24, 39, 0.6);
+            backdrop-filter: blur(3px);
+            z-index: 2000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-overlay.hidden {
+            display: none;
+        }
+        
+        .modal-content {
+            background: var(--modal-bg);
+            padding: 24px;
+            border-radius: 14px;
+            width: 92%;
+            max-width: 780px;
+            max-height: 86vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 20px 60px var(--shadow-color);
+            color: var(--text-color);
+        }
+        
+        .modal-close-btn {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: var(--text-color);
+        }
+        
+        .modal-content h2 {
+            text-align: center;
+            margin-bottom: 18px;
+            color: var(--text-color);
+        }
+        
+        .results-summary {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-bottom: 16px;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 12px;
+        }
+        
+        .results-summary p {
+            margin: 0;
+            font-size: 14px;
+            color: var(--text-color);
+        }
+        
+        .results-summary p span {
+            display: inline-block;
+            padding: 4px 10px;
+            margin-left: 6px;
+            border-radius: 999px;
+            background: var(--part-header-bg);
+            font-weight: 700;
+            color: var(--text-color);
+        }
+        
+        .results-details-container {
+            overflow-y: auto;
+            padding-right: 10px;
+            border-radius: 8px;
+        }
+        
+        .result-row {
+            display: grid;
+            grid-template-columns: 56px 1fr 1fr 120px;
+            gap: 12px;
+            padding: 10px 8px;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 15px;
+            align-items: center;
+        }
+        
+        .result-row.correct {
+            background-color: rgba(40, 167, 69, 0.1);
+        }
+        
+        .result-row.incorrect {
+            background-color: rgba(220, 53, 69, 0.1);
+        }
+        
+        .result-row .q-num {
+            font-weight: 700;
+            color: var(--text-color);
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            width: 42px;
+            height: 30px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .result-row .user-ans {
+            color: var(--text-color);
+            background: var(--part-header-bg);
+            border: 1px solid var(--border-color);
+            padding: 4px 8px;
+            border-radius: 6px;
+        }
+        
+        .result-row .correct-ans {
+            color: var(--correct-color);
+            font-weight: 600;
+            background: rgba(40, 167, 69, 0.1);
+            border: 1px solid var(--correct-color);
+            padding: 4px 8px;
+            border-radius: 6px;
+        }
+        
+        .status-badge {
+            justify-self: end;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            border: 1px solid transparent;
+        }
+        
+        .status-badge.ok {
+            background: rgba(40, 167, 69, 0.2);
+            color: var(--correct-color);
+            border-color: var(--correct-color);
+        }
+        
+        .status-badge.bad {
+            background: rgba(220, 53, 69, 0.2);
+            color: var(--incorrect-color);
+            border-color: var(--incorrect-color);
+        }
+        
+        .correct-answer-display {
+            font-weight: bold;
+            color: var(--correct-color);
+            margin-left: 10px;
+            font-size: 14px;
+        }
+        
+        /* Page watermark */
+        body::after {
+            content: "@missaimeeielts";
+            position: fixed;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%) rotate(-20deg);
+            font-size: 72px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: var(--text-color);
+            opacity: 0.04;
+            pointer-events: none;
+            z-index: 0;
+            white-space: nowrap;
+            transition: color 0.3s;
+        }
+        
+        /* Dark mode icon specific styles */
+        .dark-mode-btn {
+            position: relative;
+        }
+        
+        .dark-mode-btn .sun-icon,
+        .dark-mode-btn .moon-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            transition: opacity 0.3s, transform 0.3s;
+        }
+        
+        .dark-mode-btn .moon-icon {
+            opacity: 0;
+            transform: translate(-50%, -50%) rotate(90deg);
+        }
+        
+        [data-theme="dark"] .dark-mode-btn .sun-icon {
+            opacity: 0;
+            transform: translate(-50%, -50%) rotate(-90deg);
+        }
+        
+        [data-theme="dark"] .dark-mode-btn .moon-icon {
+            opacity: 1;
+            transform: translate(-50%, -50%) rotate(0deg);
+        }
+        
+        /* Accessibility */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+        
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--panel-bg);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 5px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--input-focus);
+        }
+
+        /* ===== Additions for the multi-part engine ===== */
+        .ielts-wordmark { font: 900 26px/1 Arial, sans-serif; color: #e4002b; letter-spacing: 1px; }
+        [data-theme="dark"] .ielts-wordmark { color: #ff4d6a; }
+        .test-title { font-size: 14px; font-weight: 600; opacity: .75; }
+        .part-pane { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+        .part-pane.hidden-part { display: none; }
+        .reading-passage h5 { text-align: center; font-size: 16px; font-style: italic; font-weight: 400; margin: -8px 0 15px; }
+        .reading-passage .para-label { font-weight: 700; margin-right: 6px; }
+        .question-prompt ul, .summary-text ul { margin: 6px 0 10px 20px; list-style: disc; }
+        .summary-text p { margin-bottom: 10px; line-height: 2; }
+        .summary-text h4 { margin: 14px 0 8px; font-size: 16px; }
+        
+        .gap-table { border-collapse: collapse; width: 100%; margin: 8px 0 14px; }
+        .gap-table td, .gap-table th { border: 1px solid var(--table-border); padding: 8px; vertical-align: top; line-height: 1.9; }
+        .gap-table tr:first-child td { font-weight: 700; background: var(--part-header-bg); }
+        .q-tag { display: inline-block; font-weight: 700; border: 2px solid var(--border-color); border-radius: 3px; padding: 0 6px; margin-left: 4px; background: var(--input-bg); }
+        .q-anchor.active-question .answer-input { border-color: var(--input-focus); border-width: 2px; }
+        .q-anchor.active-question .tf-question-number { border-color: var(--input-focus); }
+        .tf-option input[type="checkbox"] { margin-right: 10px; transform: scale(1.2); accent-color: var(--input-focus); }
+        .tf-option:has(input[type="checkbox"]:checked) { background-color: rgba(74,144,226,.2); border-color: var(--input-focus); }
+        .tf-option .opt-letter { font-weight: 700; margin-right: 8px; }
+        .tf-option.correct-answer-highlight { border: 2px dashed var(--correct-color) !important; }
+        .multi-note { font-size: 13px; opacity: .7; margin: 4px 0 8px; }
+        .match-box { border: 1px solid var(--border-color); border-radius: 6px; padding: 12px 14px; margin-bottom: 18px; }
+        .match-box h4 { margin-bottom: 8px; }
+        .match-box p { margin-bottom: 6px; }
+        .match-select { border: 1px solid var(--input-border); border-radius: 4px; background: var(--input-bg); color: var(--text-color); font-size: 15px; font-weight: 700; height: 30px; min-width: 90px; padding: 0 6px; }
+        .match-select:focus { outline: none; border: 2px solid var(--input-focus); }
+        .match-select.correct { border-color: var(--correct-color); background-color: rgba(40,167,69,.1); }
+        .match-select.incorrect { border-color: var(--incorrect-color); background-color: rgba(220,53,69,.1); }
+        .match-item { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
+        .match-item .tf-question-text { flex: 1 1 260px; padding-top: 0; }
+        .footer-parts { display: flex; flex: 1; overflow-x: auto; align-items: center; height: 100%; }
+        .footer__questionWrapper___1tZ46 { flex-shrink: 0; }
+        .footer__deliverButton___3FM07 { margin-right: 20px; flex-shrink: 0; }
+        .subQuestion.unscored { background-image: repeating-linear-gradient(45deg, transparent 0 4px, rgba(128,128,128,.15) 4px 8px); }
+        .results-actions { display: flex; gap: 10px; justify-content: center; margin-top: 16px; flex-wrap: wrap; }
+        .results-actions button { padding: 10px 18px; border-radius: 8px; font-size: 15px; font-weight: 700; cursor: pointer; border: 1px solid var(--border-color); background: var(--part-header-bg); color: var(--text-color); }
+        .results-actions button.primary { background: #000; color: #fff; border-color: #000; }
+        [data-theme="dark"] .results-actions button.primary { background: #4a90e2; border-color: #4a90e2; }
+        .result-row .correct-ans.nokey { color: var(--text-color); background: var(--part-header-bg); border-color: var(--border-color); font-weight: 400; }
+        .status-badge.na { background: var(--part-header-bg); color: var(--text-color); border-color: var(--border-color); }
+        .results-note { font-size: 12px; opacity: .7; text-align: center; margin-top: 6px; }
+        .confirm-box { text-align: center; }
+        .confirm-box p { margin-bottom: 6px; }
+        @media (max-width: 760px) {
+            .panels-container { flex-direction: column; overflow-y: auto; }
+            .resizer { display: none; }
+            .passage-panel, .questions-panel { flex: none; overflow: visible; padding-bottom: 20px; }
+            .questions-panel { border-left: none; border-top: 1px solid var(--border-color); padding-bottom: 120px; }
+            .main-container { height: auto; min-height: calc(100vh - 60px); }
+            .panels-container { overflow: visible; }
+            .test-title { display: none; }
+            .header { padding: 12px 10px; }
+            .header-left, .header-right { gap: 10px; }
+        }
+        .tip-box { margin: -8px 0 18px; border: 1px solid var(--border-color); border-left: 4px solid #f5b400; border-radius: 6px; padding: 8px 12px; background: var(--part-header-bg); font-size: 14px; }
+        .tip-box summary { cursor: pointer; font-weight: 700; }
+        .tip-box ul { margin: 8px 0 2px 18px; }
+        .tip-box li { margin-bottom: 4px; }
+        .explain-box { margin: 6px 0 14px; padding: 8px 12px; border-left: 4px solid var(--incorrect-color); background: rgba(220,53,69,.07); border-radius: 4px; font-size: 14px; line-height: 1.5; }
+        .mistakes { margin-top: 14px; border-top: 1px solid var(--border-color); padding-top: 12px; }
+        .mistakes h3 { font-size: 16px; margin-bottom: 8px; }
+        .mistake-type { margin-bottom: 10px; font-size: 14px; }
+        .mistake-type ul { margin: 4px 0 0 18px; }
+        .modal-content { overflow-y: auto; }
+        .results-details-container { overflow: visible !important; max-height: none !important; }
+        .gap-table .answer-input { min-width: 110px; width: 130px; }
+        .tg-cta { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 14px; padding: 10px; border-radius: 8px; background: rgba(34,158,217,.1); color: var(--link-color); text-decoration: none; font-size: 14px; }
+        .tg-cta:hover { text-decoration: underline; }
+        .student-name { display: block; margin: 14px auto 0; max-width: 320px; text-align: left; font-size: 14px; font-weight: 700; }
+        .student-name input { display: block; width: 100%; margin-top: 6px; padding: 8px 10px; font-size: 15px; border: 1px solid var(--input-border); border-radius: 6px; background: var(--input-bg); color: var(--text-color); }
+        .student-name input.need { border: 2px solid var(--incorrect-color); }
+        .report-box { margin-top: 14px; text-align: center; }
+        .report-status { font-size: 14px; margin-bottom: 8px; }
+        .report-status.ok { color: var(--correct-color); font-weight: 700; }
+        .report-status.bad { color: var(--incorrect-color); }
+        .tg-send { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 8px; background: #229ed9; color: #fff; font-weight: 700; text-decoration: none; font-size: 15px; }
+        .tg-send:hover { background: #1b8bc0; }
+        /* Phones & small tablets (site responsiveness, 2026-12-15) */
+        @media (max-width: 600px) {
+            .header { padding: 10px 10px; }
+            .header-left { gap: 10px; min-width: 0; }
+            .header-right { gap: 8px; }
+            .ielts-logo { height: 24px; }
+            .ielts-wordmark { font-size: 22px; }
+            .telegram-link { font-size: 0; gap: 0; }
+            .telegram-link svg { width: 24px; height: 24px; }
+            .timer-container { gap: 6px; }
+            .timer-display { min-width: 48px; font-size: 15px; }
+            .timer-controls { gap: 6px; }
+            .nav-arrows { right: 10px; bottom: 90px; opacity: .85; }
+            .nav-arrow { width: 40px; height: 40px; font-size: 18px; }
+            .footer__deliverButton___3FM07 { min-width: 0; padding: 8px 10px; font-size: 14px; gap: 6px; margin-right: 10px; }
+        }
+
+</style>
+</head>
+<body data-theme="light">
+<noscript>Please enable JavaScript to take this test.</noscript>
+<script>
+window.TEST = {"title":"Reading Test 6","module":"academic","minutes":60,"parts":[{"instruction":"Read the text and answer questions 1-13.","passage":[{"t":"h","text":"A Darkroom in the Mountains"},{"t":"sub","text":"Carleton Watkins and the photographs that introduced Americans to Yosemite"},{"t":"p","text":"In the summer of 1861 a procession of a dozen mules picked its way into Yosemite Valley in California, laden with what amounted to a portable photographic laboratory. Its owner, Carleton Watkins, was thirty-one years old and scarcely known outside San Francisco. When he emerged he had with him thirty glass negatives, each measuring 18 by 22 inches, and about a hundred smaller stereoscopic views. Few people in the eastern states had any clear notion of what the valley looked like, and those who had read accounts of it were inclined to suspect exaggeration. Watkins's pictures made suspicion difficult."},{"t":"p","text":"Little in his background had pointed towards such an achievement. Born in 1829 in Oneonta, a small town in New York State, he was the eldest of eight children in a family supported by carpentry and innkeeping. In 1851 he travelled west with a childhood friend, Collis Huntington, in the hope of finding gold. Neither man did. Huntington turned instead to selling supplies to those who were still looking, and would eventually become one of the wealthiest railway owners in the country; Watkins made deliveries for him for a time before taking a position as a clerk in a bookshop. His entry into photography was an accident. When an employee of the photographer Robert Vance walked out without notice, Watkins was asked to mind the studio for the time being. He was taught only the rudiments, yet by the time Vance returned the customers were going away satisfied, and in 1858 Watkins set up in business on his own account."},{"t":"p","text":"The process he used, known as wet collodion, was unforgiving. A sheet of glass had to be coated with a sticky solution, made sensitive to light, exposed and then developed before the coating dried, all of which had to be accomplished within a matter of minutes. Wherever the camera went, therefore, a darkroom had to follow, and in Watkins's case this took the form of a tent. Nor was there yet any practical means of enlargement. A large print demanded a negative of the same dimensions, and a negative of that size demanded a camera to match, together with fragile sheets of glass that had to survive hundreds of miles of rough tracks. What he gained in return was a sharpness that smaller formats could not approach. In the finest of his prints, individual trees can be made out on ridges far across the valley."},{"t":"p","text":"The photographs were exhibited at a New York gallery in 1862, and copies circulated among politicians in Washington. Two years later President Lincoln signed an act placing Yosemite Valley under protection, a measure now regarded as a first step towards the system of national parks. It is often said that Watkins's work persuaded him to do so. The claim is an attractive one but difficult to substantiate, for there is little direct evidence of what Lincoln thought of the pictures, and the campaign to preserve the valley had several influential supporters. What can be said with more confidence is that most of those who voted for the measure had never set foot in California, and that the photographs were the nearest thing to proof that was available to them."},{"t":"p","text":"By 1867 Watkins had won a medal at the Universal Exposition in Paris and opened his own Yosemite Art Gallery in San Francisco. His judgement in artistic matters, however, was not equalled by his grasp of finance. He had borrowed heavily, and when the economy faltered in 1875 he was unable to repay what he owed. The gallery passed to one of his creditors, John Jay Cook, and with it went the negatives on which his reputation rested. Cook and the photographer Isaiah Taber went on selling prints made from them, omitting the name of the man responsible. Since the law, as it was then applied, gave photographers no effective protection, Watkins was powerless to prevent it. His response was to return to many of the places he had already photographed and to begin again, giving the replacements the title 'New Series'."},{"t":"p","text":"The final decades were bleak. During the 1890s his sight began to fail, and with it his ability to earn a living. For eighteen months, when he could no longer find the rent, he and his wife and two children made their home in an abandoned railway carriage. Worse was to come. In 1906 San Francisco was struck by an earthquake, and the fire that followed consumed his studio, along with a great many negatives and most of the stereoscopic views. Watkins withdrew to a ranch in the country and took no further part in photography. In 1910 he was admitted to a state hospital, where he died six years later, and he was buried in its grounds in a grave without a marker."},{"t":"p","text":"He has one conspicuous memorial. Mount Watkins, which rises above the eastern end of the valley, was given its name in the 1860s, when his career was at its height. His photographs took longer to recover their standing. Divided among libraries, museums and private owners, and in many cases still credited to somebody else, they had first to be identified, a task that occupied scholars for much of the later twentieth century. Only then did it become possible to see how much of what the public expects from a picture of wild country had been settled by one man with a tent, a dozen mules and very little time."}],"groups":[{"type":"tfng","from":1,"to":8,"prompt":["Do the following statements agree with the information given in Reading Passage 1?","**TRUE** if the statement agrees with the information","**FALSE** if the statement contradicts the information","**NOT GIVEN** if there is no information on this"],"tips":[],"items":[{"q":1,"text":"Before Watkins's visit, written descriptions of Yosemite had met with some disbelief.","options":[]},{"q":2,"text":"Huntington's fortune was originally based on gold that he had discovered.","options":[]},{"q":3,"text":"Watkins remained an employee of Vance until he opened his own business.","options":[]},{"q":4,"text":"Wet collodion allowed photographers to postpone developing an image until they were back in the studio.","options":[]},{"q":5,"text":"The size of Watkins's camera was determined by the size of the prints he wished to produce.","options":[]},{"q":6,"text":"It has been established that Watkins's pictures were responsible for Lincoln's decision about Yosemite.","options":[]},{"q":7,"text":"Cook and Taber made larger profits from the photographs than Watkins had done.","options":[]},{"q":8,"text":"A mountain was named after Watkins during his lifetime.","options":[]}],"options":[],"lines":[]},{"type":"gap","from":9,"to":13,"prompt":["Complete the notes below.","Choose **ONE WORD ONLY** from the passage for each answer."],"tips":[],"items":[],"options":[],"lines":["## Carleton Watkins","## Early years","- family's income came from an inn and from [9]","- employed as a [10] after working for Huntington","## Working in Yosemite","- used a [11] for preparing and developing his plates","## Later difficulties","- his [12] did not appear on prints sold by Cook and Taber","- family lived for a time in a disused railway [13]"]}]},{"instruction":"Read the text and answer questions 14-26.","passage":[{"t":"h","text":"Buildings That Breathe"},{"t":"sub","text":"Can architecture learn to manage without the air conditioner?"},{"t":"p","label":"A","text":"In midsummer the temperature in Yazd, on the edge of Iran's central desert, regularly passes 40°C. Above its rooftops stand tall towers, open at the top to intercept whatever breeze there is. The air is directed down to the rooms beneath, in some cases by way of an underground water channel; when there is no wind the process is reversed, and hot air climbs the tower, drawing cooler air in behind it. The windcatcher consumes no fuel and has no moving parts to break down. To an engineer brought up on compressors and ducts it may look like a relic. To a growing number of architects it looks more like unfinished business."},{"t":"p","label":"B","text":"Supplying air to a large, crowded hall is a harder problem than cooling a house, and among the first to treat it scientifically was David Boswell Reid, a Scottish chemist. When the Palace of Westminster burned down in 1834, Reid was engaged to ventilate the temporary chamber in which Members of Parliament were to meet. Fresh air was admitted through a perforated floor, and stale air was drawn off above by the heat of a furnace. What he could not engineer was agreement. Members complained of cold feet, and a temperature requested by one was intolerable to another. In the end an official was given the task of consulting the thermometers and having the supply altered, in the hope of keeping the number of protests within bounds."},{"t":"p","label":"C","text":"Reid's work on the permanent building ended badly. The architect, Charles Barry, had accepted his system with reluctance, the two men quarrelled for years, and in 1852 Reid was dismissed. Only at St George's Hall in Liverpool, he maintained, had his ideas ever been carried out in full. The affair involved more than a clash of personalities. A building that is ventilated by natural means has to be conceived as a single organism, in which the width of a staircase or the height of a ceiling affects the path that air will take. This calls for a degree of cooperation between architect and engineer that was unusual then and is not common now."},{"t":"p","label":"D","text":"The device that made such cooperation seem superfluous was not intended for human beings at all. In 1902 a printing company in Brooklyn was struggling with the humid New York summer: damp air distorted the paper, so that colours applied one after another failed to line up. A young engineer, Willis Carrier, designed an apparatus that removed the moisture by passing air over chilled coils. The room also became agreeably cool, a circumstance that had formed no part of his instructions but was not lost on the workers, who took to eating their lunch there."},{"t":"p","label":"E","text":"The consequences for architecture were profound. As long as every desk depended on daylight and a breeze, no floor could extend very far from its windows. Once air could be manufactured, that limit disappeared, and there was no longer any reason for the windows to open. In the second half of the twentieth century the sealed glass tower spread to cities with entirely different climates, including some in which the glass admitted the very heat that the machinery then laboured to remove. Air conditioners and fans now account for about a fifth of the electricity used in the world's buildings, and demand is expected to rise sharply."},{"t":"p","label":"F","text":"One alternative can be seen in Harare, the capital of Zimbabwe, where the Eastgate Centre, a complex of shops and offices, opened in 1996. Its architect, Mick Pearce, made use of a climate in which warm days are followed by cold nights. After dark, fans pull cold air through the building, so that its massive concrete structure gives up the heat it has absorbed since morning. The following day the process works in the occupants' favour: incoming air is cooled by the concrete, and warm air escapes through a line of chimneys on the roof. The building uses markedly less energy than others of its size."},{"t":"p","label":"G","text":"Eastgate is celebrated above all for its supposed model, the mounds built by African termites, which Pearce understood to maintain a steady temperature by a comparable circulation of air. Biology has since moved on. According to researchers such as Scott Turner, who has spent years studying them, the mounds do not operate as cooling systems. They behave more like lungs, and what they regulate is the exchange of gases. The building is none the worse for the error. It works because of its concrete and its fans, neither of which is available to a termite, and it serves as a reminder that a comparison may be fruitful without being accurate."},{"t":"p","label":"H","text":"Tall buildings present the severest test, since the force of the wind at the upper levels makes an open window hazardous. At the headquarters of Commerzbank in Frankfurt, completed in 1997, the solution was a second outer skin, which shelters the windows, and a series of gardens, each four storeys high, that wind around a hollow centre through which air can circulate. For about three quarters of the year the offices need no mechanical ventilation; for the remainder, machines take over. Such 'mixed-mode' designs sacrifice purity to reliability. In places where the air is dirty or the summers are humid, they are generally considered a more realistic prospect than doing without machinery altogether."},{"t":"p","label":"I","text":"The last obstacle may lie in the mind. For decades, standards for offices assumed a narrow band of ideal temperatures, based largely on the responses of volunteers in laboratory chambers. When Richard de Dear and Gail Brager examined surveys of people in real workplaces, they found that those in naturally ventilated buildings were content across a considerably wider range than the standards predicted, apparently because they had windows that they could open and because they expected conditions indoors to vary with the seasons. If that is so, much of the energy devoted to cooling purchases not comfort but uniformity. It may also be that the Members who pestered Reid did not so much want a different temperature as a say in the matter."}],"groups":[{"type":"match","from":14,"to":18,"prompt":["Reading Passage 2 has nine sections, **A–I**.","Which section contains the following information?"],"tips":[],"items":[{"q":14,"text":"a reference to a welcome effect that had not been requested","options":[]},{"q":15,"text":"an attempt to deal with people whose preferences were incompatible","options":[]},{"q":16,"text":"a claim that a design was inspired by a false assumption","options":[]},{"q":17,"text":"a suggestion that people's satisfaction depends partly on what they anticipate","options":[]},{"q":18,"text":"an explanation of what once restricted the dimensions of workplaces","options":[]}],"options":[{"key":"A","text":"Section A"},{"key":"B","text":"Section B"},{"key":"C","text":"Section C"},{"key":"D","text":"Section D"},{"key":"E","text":"Section E"},{"key":"F","text":"Section F"},{"key":"G","text":"Section G"},{"key":"H","text":"Section H"},{"key":"I","text":"Section I"}],"lines":[]},{"type":"gap","from":19,"to":26,"prompt":["Complete the summary below.","Choose **ONE WORD ONLY** from the passage for each answer."],"tips":[],"items":[],"options":[],"lines":["## Cooling large buildings by natural means","The Eastgate Centre in Harare exploits the contrast between day and night temperatures. During the night, cold air is moved through the building by [19] , and this removes the warmth that has been stored in the [20] . In the daytime, warm air leaves by way of [21] . The architect believed that he was following a principle used by [22] . It is now thought, however, that the structures these creatures build have more in common with [23] .","In high-rise buildings, natural ventilation is made more difficult by the strength of the [24] . The designers of a bank in Frankfurt overcame this by protecting the windows and by including several [25] , which are arranged around an empty central space. Buildings that also rely on machinery for part of the year are thought to be suitable for cities with polluted air or a [26] summer climate."]}]},{"instruction":"Read the text and answer questions 27-40.","passage":[{"t":"h","text":"The Price of Tidiness"},{"t":"p","label":"A","text":"In 1911 the American engineer Frederick Taylor argued that for every task there existed one best method, which it was the business of management to discover by measurement and to impose. His principles were soon applied to the office, where a surface cleared of everything but the job in hand was expected to clear the mind as well. A century later the doctrine lives on in 'clean desk' policies and in shelf upon shelf of books promising that whoever conquers the in-tray will conquer the world. What is striking about this faith is not its age but how seldom its followers have felt any need to justify it."},{"t":"p","label":"B","text":"Parts of the doctrine can, in fact, be tested. In 2011 a team led by Steve Whittaker published an analysis of 345 people looking for old messages in their email. Certain users had conscientiously sorted their correspondence into folders. Others had let it accumulate and, when they wanted something, simply typed a word into a search box. The conscientious were no more likely to find what they were after, and they took longer over it. When the hours that they had devoted to sorting are added to the account, the case for folders begins to look weak indeed. Every filing system is in effect a prediction about what will be needed later and under what name it will be sought, and life has a habit of proving such things wrong."},{"t":"p","label":"C","text":"The psychologists Craig Knight and Alex Haslam took the question to the physical office. Volunteers carried out a series of tasks in a room that was completely bare, in one that had been decorated with plants and pictures, or in one where they were given the same decorations and invited to arrange them. Productivity in the second room was about 17 per cent higher than in the first; in the third it was 32 per cent higher. There was also a fourth version, in which participants arranged the room to their liking, only to see the experimenter rearrange it, and there the advantage was largely lost. It would be a mistake, then, to read the study as a tribute to the pot plant. The manager who decrees that all desks shall be cheerful has misunderstood it just as thoroughly as the one who decrees that they shall be empty."},{"t":"p","label":"D","text":"In a study published in 2013 by Kathleen Vohs and colleagues, participants were placed in a room that was either neat or cluttered. Those in the neat room donated more to charity, and when offered a snack were more inclined to take an apple than a chocolate bar. In a separate experiment, people were asked to think of new uses for a ping-pong ball. Both rooms yielded the same quantity of suggestions, but independent judges found the ones from the cluttered room more original. Vohs concluded that orderly surroundings encourage us to do what is expected of us, and disorderly ones to depart from convention. Neither tendency is superior in itself. One would hope to meet the first in an accountant and the second in an advertising agency."},{"t":"p","label":"E","text":"A company that loses sight of this distinction may pay for it. The American manufacturer 3M had long allowed its scientists to pursue ideas of their own, and the Post-it note was among the results. In 2001 a new chief executive, James McNerney, brought in Six Sigma, a set of techniques for eliminating defects by means of measurement and strict procedure. Operating margins climbed from 17 to 23 per cent in four years. But the techniques were also extended to the laboratories, where researchers now had to account at every stage for work whose outcome could not be known. The proportion of sales that came from recent inventions, traditionally a third, slipped to about a quarter. McNerney's successor, George Buckley, released the scientists from these obligations, observing that invention is 'by its very nature a disorderly process'. Elsewhere in the firm, Six Sigma remained in use."},{"t":"p","label":"F","text":"The Massachusetts Institute of Technology once possessed a building with no name but a number. Building 20 was put up hurriedly in 1943 for research into radar, and was supposed to be demolished soon after the war. It stood until 1998. Its windows leaked, and visitors were baffled by the numbering of its rooms, yet it was here that Noam Chomsky worked on his theories of language and Amar Bose on his loudspeakers. Because nobody valued the place, nobody objected to what was done to it, and occupants cut holes in the walls to run their cables without asking permission. Because it was never sought after, it was where the university put small or speculative projects that had no claim to anything better, and people from unrelated fields became neighbours. No committee had foreseen any of this, and it is far from obvious that one could arrange for it to happen again."},{"t":"p","label":"G","text":"Before the managers are sent home, however, it is worth considering Zappos, an online shoe retailer. In 2013 it began to replace its hierarchy with a system called 'holacracy', in which authority was distributed among hundreds of overlapping 'circles'. Its staff discovered that bureaucracy could outlive bosses: meetings were sometimes governed by rigid rules, and even supporters of the scheme found it disorienting. Managers were eventually brought back. The writer Jo Freeman had described the underlying difficulty in the 1970s. In a group that claims to have no structure, she argued, power does not vanish. It merely passes to an informal elite, whose influence is all the harder to challenge because nobody admits that it exists."},{"t":"p","label":"H","text":"There are, besides, occasions on which nobody should wish for originality. When eight hospitals around the world introduced a short checklist for their surgical teams, the proportion of patients who died after an operation fell from 1.5 to 0.8 per cent. The lesson of all this research is not that disorder is good for us, any more than that order is. Each has its proper territory, and the border between them runs through the middle of most organisations, and often through the middle of a single working day. The mistake of the tidy-minded has not been to value order, but to imagine that it comes free of charge."}],"groups":[{"type":"match","from":27,"to":34,"prompt":["Reading Passage 3 has eight sections, **A–H**.","Choose the correct heading for each section from the list of headings below."],"tips":[],"items":[{"q":27,"text":"Section A","options":[]},{"q":28,"text":"Section B","options":[]},{"q":29,"text":"Section C","options":[]},{"q":30,"text":"Section D","options":[]},{"q":31,"text":"Section E","options":[]},{"q":32,"text":"Section F","options":[]},{"q":33,"text":"Section G","options":[]},{"q":34,"text":"Section H","options":[]}],"options":[{"key":"i","text":"Benefits that nobody had planned"},{"key":"ii","text":"Why creative people prefer disorder"},{"key":"iii","text":"A belief that is rarely examined"},{"key":"iv","text":"Contrasting conditions, each with its own strengths"},{"key":"v","text":"The drawbacks of abolishing formal authority"},{"key":"vi","text":"A useful method applied in the wrong place"},{"key":"vii","text":"Matching the approach to the activity"},{"key":"viii","text":"An investment of time that brings no reward"},{"key":"ix","text":"The importance of having control"}],"lines":[],"listTitle":"List of Headings"},{"type":"gap","from":35,"to":37,"prompt":["Complete the sentences below.","Choose **ONE WORD ONLY** from the passage for each answer."],"tips":[],"items":[],"options":[],"lines":["35. According to the writer, anyone who organises documents is making a [35] that may well turn out to be incorrect.","36. Tidy surroundings made participants more generous when giving to [36] .","37. Freeman believed that groups without an official structure are controlled by an unacknowledged [37] ."]},{"type":"tfng","from":38,"to":40,"prompt":["Do the following statements agree with the information given in Reading Passage 3?","**TRUE** if the statement agrees with the information","**FALSE** if the statement contradicts the information","**NOT GIVEN** if there is no information on this"],"tips":[],"items":[{"q":38,"text":"In Vohs's research, the condition of the room had no effect on how many ideas people produced.","options":[]},{"q":39,"text":"Buckley put an end to the use of Six Sigma throughout 3M.","options":[]},{"q":40,"text":"Sales at Zappos improved once managers had been reintroduced.","options":[]}],"options":[],"lines":[]}]}]};
+window.TEST_KEY = "eyIxIjoiVFJVRSIsIjIiOiJGQUxTRSIsIjMiOiJOT1QgR0lWRU4iLCI0IjoiRkFMU0UiLCI1IjoiVFJVRSIsIjYiOiJGQUxTRSIsIjciOiJOT1QgR0lWRU4iLCI4IjoiVFJVRSIsIjkiOiJjYXJwZW50cnkiLCIxMCI6ImNsZXJrIiwiMTEiOiJ0ZW50IiwiMTIiOiJuYW1lIiwiMTMiOiJjYXJyaWFnZSIsIjE0IjoiRCIsIjE1IjoiQiIsIjE2IjoiRyIsIjE3IjoiSSIsIjE4IjoiRSIsIjE5IjoiZmFucyIsIjIwIjoiY29uY3JldGUiLCIyMSI6ImNoaW1uZXlzIiwiMjIiOiJ0ZXJtaXRlcyIsIjIzIjoibHVuZ3MiLCIyNCI6IndpbmQiLCIyNSI6ImdhcmRlbnMiLCIyNiI6Imh1bWlkIiwiMjciOiJpaWkiLCIyOCI6InZpaWkiLCIyOSI6Iml4IiwiMzAiOiJpdiIsIjMxIjoidmkiLCIzMiI6ImkiLCIzMyI6InYiLCIzNCI6InZpaSIsIjM1IjoicHJlZGljdGlvbiIsIjM2IjoiY2hhcml0eSIsIjM3IjoiZWxpdGUiLCIzOCI6IlRSVUUiLCIzOSI6IkZBTFNFIiwiNDAiOiJOT1QgR0lWRU4iLCJfZXgiOnsiMSI6ItCQ0LHQt9Cw0YYgMTog0YLQtSwg0LrRgtC+INGH0LjRgtCw0Lsg0L7Qv9C40YHQsNC90LjRjyDQtNC+0LvQuNC90YssIFwid2VyZSBpbmNsaW5lZCB0byBzdXNwZWN0IGV4YWdnZXJhdGlvblwiLCDRgtC+INC10YHRgtGMINC90LUg0LLQv9C+0LvQvdC1INCy0LXRgNC40LvQuC4iLCIyIjoi0JDQsdC30LDRhiAyOiBcIk5laXRoZXIgbWFuIGRpZFwiICjQt9C+0LvQvtGC0LAg0L3QtSDQvdCw0YjRkdC7INC90LjQutGC0L4pLiBIdW50aW5ndG9uINC90LDRh9Cw0Lsg0YEg0L/RgNC+0LTQsNC20Lgg0YLQvtCy0LDRgNC+0LIg0LfQvtC70L7RgtC+0LjRgdC60LDRgtC10LvRj9C8LiIsIjMiOiLQkNCx0LfQsNGGIDI6INGB0LrQsNC30LDQvdC+LCDRh9GC0L4g0L7QvSDQv9GA0LjRgdC80LDRgtGA0LjQstCw0Lsg0LfQsCDRgdGC0YPQtNC40LXQuSwg0LAg0LIgMTg1OCDQvtGC0LrRgNGL0Lsg0YHQstC+0ZEg0LTQtdC70L4uINCg0LDQsdC+0YLQsNC7INC70Lgg0L7QvSDRgyBWYW5jZSDQstGB0ZEg0Y3RgtC+INCy0YDQtdC80Y8sINC90LUg0YHQvtC+0LHRidCw0LXRgtGB0Y8uINCb0L7QstGD0YjQutCwOiDQutCw0LbQtdGC0YHRjyDQu9C+0LPQuNGH0L3Ri9C8LCDQvdC+INCyINGC0LXQutGB0YLQtSDRjdGC0L7Qs9C+INC90LXRgi4iLCI0Ijoi0JDQsdC30LDRhiAzOiDRgdC90LjQvNC+0Log0L3Rg9C20L3QviDQsdGL0LvQviDQv9GA0L7Rj9Cy0LjRgtGMIFwiYmVmb3JlIHRoZSBjb2F0aW5nIGRyaWVkXCIsINC30LAg0L3QtdGB0LrQvtC70YzQutC+INC80LjQvdGD0YIuIiwiNSI6ItCQ0LHQt9Cw0YYgMzog0YPQstC10LvQuNGH0LjQstCw0YLRjCDRgdC90LjQvNC60Lgg0L3QtSDRg9C80LXQu9C4LCDQv9C+0Y3RgtC+0LzRgyDQsdC+0LvRjNGI0L7QuSDQvtGC0L/QtdGH0LDRgtC+0Log0YLRgNC10LHQvtCy0LDQuyDQvdC10LPQsNGC0LjQstCwINGC0L7Qs9C+INC20LUg0YDQsNC30LzQtdGA0LAsINCwINC90LXQs9Cw0YLQuNCyINGC0YDQtdCx0L7QstCw0LsgXCJhIGNhbWVyYSB0byBtYXRjaFwiLiIsIjYiOiLQkNCx0LfQsNGGIDQ6IFwiZGlmZmljdWx0IHRvIHN1YnN0YW50aWF0ZVwiLCBcImxpdHRsZSBkaXJlY3QgZXZpZGVuY2VcIi4gSGFzIGJlZW4gZXN0YWJsaXNoZWQgPSDQtNC+0LrQsNC30LDQvdC+LCDQsCDQsNCy0YLQvtGAINCz0L7QstC+0YDQuNGCINC+0LHRgNCw0YLQvdC+0LUuIiwiNyI6ItCQ0LHQt9Cw0YYgNTog0L7QvdC4INC/0YDQvtC00L7Qu9C20LDQu9C4INC/0YDQvtC00LDQstCw0YLRjCDQvtGC0L/QtdGH0LDRgtC60LgsINC90L4g0L/RgNC40LHRi9C70Ywg0L3QuNCz0LTQtSDQvdC1INGB0YDQsNCy0L3QuNCy0LDQtdGC0YHRjy4iLCI4Ijoi0J/QvtGB0LvQtdC00L3QuNC5INCw0LHQt9Cw0YY6INCz0L7RgNCwINC/0L7Qu9GD0YfQuNC70LAg0LjQvNGPINCyIDE4NjAt0YUsINCwINGD0LzQtdGAIFdhdGtpbnMg0LIgMTkxNiAo0LDQsdC30LDRhiA2OiAxOTEwICsg0YjQtdGB0YLRjCDQu9C10YIpLiIsIjkiOiLQkNCx0LfQsNGGIDI6IFwic3VwcG9ydGVkIGJ5IGNhcnBlbnRyeSBhbmQgaW5ua2VlcGluZ1wiLiIsIjEwIjoi0JDQsdC30LDRhiAyOiBcInRha2luZyBhIHBvc2l0aW9uIGFzIGEgY2xlcmsgaW4gYSBib29rc2hvcFwiLiBFbXBsb3llZCA9IHRha2luZyBhIHBvc2l0aW9uLiIsIjExIjoi0JDQsdC30LDRhiAzOiDQv9C10YDQtdC90L7RgdC90LDRjyDRhNC+0YLQvtC70LDQsdC+0YDQsNGC0L7RgNC40Y8gXCJ0b29rIHRoZSBmb3JtIG9mIGEgdGVudFwiLiIsIjEyIjoi0JDQsdC30LDRhiA1OiBcIm9taXR0aW5nIHRoZSBuYW1lIG9mIHRoZSBtYW4gcmVzcG9uc2libGVcIi4gRGlkIG5vdCBhcHBlYXIgPSBvbWl0dGluZy4iLCIxMyI6ItCQ0LHQt9Cw0YYgNjogXCJhbiBhYmFuZG9uZWQgcmFpbHdheSBjYXJyaWFnZVwiLiBEaXN1c2VkID0gYWJhbmRvbmVkLiIsIjE0Ijoi0KHQtdC60YbQuNGPIEQ6INC/0YDQvtGF0LvQsNC00LAgXCJoYWQgZm9ybWVkIG5vIHBhcnQgb2YgaGlzIGluc3RydWN0aW9uc1wiLCDQvdC+INGA0LDQsdC+0YfQuNC8INC+0L3QsCDQv9C+0L3RgNCw0LLQuNC70LDRgdGMLiDQm9C+0LLRg9GI0LrQsDog0LIgRyDRgtC+0LbQtSDQtdGB0YLRjCDRgdC70YPRh9Cw0LnQvdCw0Y8g0YPQtNCw0YfQsCwg0L3QviDRgtCw0Lwg0L7RiNC40LHQutCwLCDQsCDQvdC1INC/0L7QsdC+0YfQvdGL0Lkg0Y3RhNGE0LXQutGCLiIsIjE1Ijoi0KHQtdC60YbQuNGPIEI6INGC0LXQvNC/0LXRgNCw0YLRg9GA0LAsINC60L7RgtC+0YDRg9GOINC/0YDQvtGB0LjQuyDQvtC00LjQvSwg0LHRi9C70LAg0L3QtdCy0YvQvdC+0YHQuNC80LAg0LTQu9GPINC00YDRg9Cz0L7Qs9C+OyDRh9C40L3QvtCy0L3QuNC6INC80LXQvdGP0Lsg0L/QvtC00LDRh9GDINCy0L7Qt9C00YPRhdCwLCDRh9GC0L7QsdGLINC20LDQu9C+0LEg0LHRi9C70L4g0LzQtdC90YzRiNC1LiDQm9C+0LLRg9GI0LrQsDog0LIgQyDRgtC+0LbQtSDQutC+0L3RhNC70LjQutGCLCDQvdC+INGN0YLQviDRgdGB0L7RgNCwINCw0YDRhdC40YLQtdC60YLQvtGA0LAg0Lgg0LjQvdC20LXQvdC10YDQsC4iLCIxNiI6ItCh0LXQutGG0LjRjyBHOiBQZWFyY2Ug0LTRg9C80LDQuywg0YfRgtC+INGC0LXRgNC80LjRgtC90LjQutC4INC/0L7QtNC00LXRgNC20LjQstCw0Y7RgiDRgtC10LzQv9C10YDQsNGC0YPRgNGDLCDQsCDRjdGC0L4g0L7QutCw0LfQsNC70L7RgdGMINC90LUg0YLQsNC6IChcInRoZSBlcnJvclwiKS4iLCIxNyI6ItCh0LXQutGG0LjRjyBJOiDQu9GO0LTQuCDQsdGL0LvQuCDQtNC+0LLQvtC70YzQvdGLLCDQv9C+0YLQvtC80YMg0YfRgtC+IFwiZXhwZWN0ZWQgY29uZGl0aW9ucyBpbmRvb3JzIHRvIHZhcnkgd2l0aCB0aGUgc2Vhc29uc1wiLiBBbnRpY2lwYXRlID0gZXhwZWN0LiIsIjE4Ijoi0KHQtdC60YbQuNGPIEU6IFwibm8gZmxvb3IgY291bGQgZXh0ZW5kIHZlcnkgZmFyIGZyb20gaXRzIHdpbmRvd3NcIiwg0L/QvtC60LAg0YHRgtC+0LvQsNC8INC90YPQttC90Ysg0LHRi9C70Lgg0LTQvdC10LLQvdC+0Lkg0YHQstC10YIg0Lgg0LLQtdGC0LXRgC4iLCIxOSI6ItCh0LXQutGG0LjRjyBGOiBcImZhbnMgcHVsbCBjb2xkIGFpciB0aHJvdWdoIHRoZSBidWlsZGluZ1wiLiIsIjIwIjoi0KHQtdC60YbQuNGPIEY6IFwiaXRzIG1hc3NpdmUgY29uY3JldGUgc3RydWN0dXJlIGdpdmVzIHVwIHRoZSBoZWF0IGl0IGhhcyBhYnNvcmJlZFwiLiBTdG9yZWQgPSBhYnNvcmJlZC4g0KHQu9C+0LLQviBzdHJ1Y3R1cmUg0L3QtSDQv9C+0LTRhdC+0LTQuNGCOiDQsiDRgtC10LrRgdGC0LUg0YLQtdC/0LvQviDQvtGC0LTQsNGR0YIg0LjQvNC10L3QvdC+IGNvbmNyZXRlLCDQuCDQtNCw0LvRjNGI0LUg0YHQutCw0LfQsNC90L4gXCJjb29sZWQgYnkgdGhlIGNvbmNyZXRlXCIuIiwiMjEiOiLQodC10LrRhtC40Y8gRjogXCJ3YXJtIGFpciBlc2NhcGVzIHRocm91Z2ggYSBsaW5lIG9mIGNoaW1uZXlzXCIuIiwiMjIiOiLQodC10LrRhtC40Y8gRzogXCJ0aGUgbW91bmRzIGJ1aWx0IGJ5IEFmcmljYW4gdGVybWl0ZXNcIi4gQ3JlYXR1cmVzID0gdGVybWl0ZXMuIiwiMjMiOiLQodC10LrRhtC40Y8gRzogXCJUaGV5IGJlaGF2ZSBtb3JlIGxpa2UgbHVuZ3NcIi4iLCIyNCI6ItCh0LXQutGG0LjRjyBIOiBcInRoZSBmb3JjZSBvZiB0aGUgd2luZCBhdCB0aGUgdXBwZXIgbGV2ZWxzXCIuIFN0cmVuZ3RoID0gZm9yY2UuIiwiMjUiOiLQodC10LrRhtC40Y8gSDogXCJhIHNlcmllcyBvZiBnYXJkZW5zIC4uLiBhcm91bmQgYSBob2xsb3cgY2VudHJlXCIuIEVtcHR5ID0gaG9sbG93LiIsIjI2Ijoi0KHQtdC60YbQuNGPIEg6IFwidGhlIGFpciBpcyBkaXJ0eSBvciB0aGUgc3VtbWVycyBhcmUgaHVtaWRcIi4gUG9sbHV0ZWQgPSBkaXJ0eS4iLCIyNyI6ItCh0LXQutGG0LjRjyBBOiDQs9C70LDQstC90L7QtSDQvdC1INCy0L7Qt9GA0LDRgdGCINC40LTQtdC4LCDQsCBcImhvdyBzZWxkb20gaXRzIGZvbGxvd2VycyBoYXZlIGZlbHQgYW55IG5lZWQgdG8ganVzdGlmeSBpdFwiLiIsIjI4Ijoi0KHQtdC60YbQuNGPIEI6INGB0L7RgNGC0LjRgNC+0LLQutCwINC/0LjRgdC10Lwg0L7RgtC90LjQvNCw0LvQsCDRh9Cw0YHRiywg0L3QviDQvdCw0YXQvtC00LjRgtGMINC/0LjRgdGM0LzQsCDQsdGL0YHRgtGA0LXQtSDQvdC1INC/0L7QvNC+0LPQsNC70LAuIiwiMjkiOiLQodC10LrRhtC40Y8gQzog0L7QtNC90Lgg0Lgg0YLQtSDQttC1INGA0LDRgdGC0LXQvdC40Y8g0L/QvtC80L7Qs9Cw0LvQuCwg0LrQvtCz0LTQsCDRh9C10LvQvtCy0LXQuiDRgNCw0YHRgdGC0LDQstC70Y/QuyDQuNGFINGB0LDQvCwg0Lgg0L/QvtGH0YLQuCDQvdC1INC/0L7QvNC+0LPQsNC70LgsINC60L7Qs9C00LAg0LfQsCDQvdC10LPQviDRgNC10YjQsNC7INC00YDRg9Cz0L7QuS4g0JTQtdC70L4g0L3QtSDQsiDRg9C60YDQsNGI0LXQvdC40Y/RhSwg0LAg0LIg0L/RgNCw0LLQtSDRgNC10YjQsNGC0YwuIiwiMzAiOiLQodC10LrRhtC40Y8gRDog0YMg0LDQutC60YPRgNCw0YLQvdC+0Lkg0Lgg0YMg0LfQsNGF0LvQsNC80LvRkdC90L3QvtC5INC60L7QvNC90LDRgtGLINGB0LLQvtC4INC/0LvRjtGB0Ys6IFwiTmVpdGhlciB0ZW5kZW5jeSBpcyBzdXBlcmlvciBpbiBpdHNlbGZcIi4g0JvQvtCy0YPRiNC60LAgaWk6INCyINGC0LXQutGB0YLQtSDQvdC1INGB0LrQsNC30LDQvdC+LCDRh9GC0L4g0YLQstC+0YDRh9C10YHQutC40LUg0LvRjtC00Lgg0L/RgNC10LTQv9C+0YfQuNGC0LDRjtGCINCx0LXRgdC/0L7RgNGP0LTQvtC6LiIsIjMxIjoi0KHQtdC60YbQuNGPIEU6IFNpeCBTaWdtYSDQv9C+0LLRi9GB0LjQu9CwINC/0YDQuNCx0YvQu9GMLCDQvdC+INC90LDQstGA0LXQtNC40LvQsCDQsiDQu9Cw0LHQvtGA0LDRgtC+0YDQuNGP0YUuIiwiMzIiOiLQodC10LrRhtC40Y8gRjog0L/QvtC70YzQt9CwINC30LTQsNC90LjRjyAyMCDQstC+0LfQvdC40LrQu9CwINGB0LvRg9GH0LDQudC90L46IFwiTm8gY29tbWl0dGVlIGhhZCBmb3Jlc2VlbiBhbnkgb2YgdGhpc1wiLiIsIjMzIjoi0KHQtdC60YbQuNGPIEc6INC+0YLQutCw0Lcg0L7RgiDQvdCw0YfQsNC70YzQvdC40LrQvtCyINC/0YDQuNCy0ZHQuyDQuiDQv9GD0YLQsNC90LjRhtC1INC4INGB0LrRgNGL0YLQvtC5INCy0LvQsNGB0YLQuC4iLCIzNCI6ItCh0LXQutGG0LjRjyBIOiBcIkVhY2ggaGFzIGl0cyBwcm9wZXIgdGVycml0b3J5XCI6INC/0L7RgNGP0LTQvtC6INC4INCx0LXRgdC/0L7RgNGP0LTQvtC6INC90YPQttC90Ysg0LIg0YDQsNC30L3Ri9GFINC00LXQu9Cw0YUuINCe0YLQu9C40YfQuNC1INC+0YIgaXY6INC30LTQtdGB0Ywg0LLRi9Cy0L7QtCDQviDRgtC+0LwsINC60L7Qs9C00LAg0YfRgtC+INC40YHQv9C+0LvRjNC30L7QstCw0YLRjCwg0LAg0L3QtSDRgdGA0LDQstC90LXQvdC40LUg0LTQstGD0YUg0LrQvtC80L3QsNGCLiIsIjM1Ijoi0KHQtdC60YbQuNGPIEI6IFwiRXZlcnkgZmlsaW5nIHN5c3RlbSBpcyBpbiBlZmZlY3QgYSBwcmVkaWN0aW9uIC4uLiBwcm92aW5nIHN1Y2ggdGhpbmdzIHdyb25nXCIuIiwiMzYiOiLQodC10LrRhtC40Y8gRDogXCJkb25hdGVkIG1vcmUgdG8gY2hhcml0eVwiLiBHZW5lcm91cyB3aGVuIGdpdmluZyA9IGRvbmF0ZWQgbW9yZS4iLCIzNyI6ItCh0LXQutGG0LjRjyBHOiBcImFuIGluZm9ybWFsIGVsaXRlIC4uLiBub2JvZHkgYWRtaXRzIHRoYXQgaXQgZXhpc3RzXCIuIFVuYWNrbm93bGVkZ2VkID0g0L3QuNC60YLQviDQvdC1INC/0YDQuNC30L3QsNGR0YIuIiwiMzgiOiLQodC10LrRhtC40Y8gRDogXCJCb3RoIHJvb21zIHlpZWxkZWQgdGhlIHNhbWUgcXVhbnRpdHkgb2Ygc3VnZ2VzdGlvbnNcIi4g0J7RgtC70LjRh9Cw0LvQsNGB0Ywg0L7RgNC40LPQuNC90LDQu9GM0L3QvtGB0YLRjCwg0LAg0L3QtSDQutC+0LvQuNGH0LXRgdGC0LLQvi4iLCIzOSI6ItCh0LXQutGG0LjRjyBFOiDQvtC9INC+0YHQstC+0LHQvtC00LjQuyDQvtGCINGB0LjRgdGC0LXQvNGLINGC0L7Qu9GM0LrQviDRg9GH0ZHQvdGL0YU6IFwiRWxzZXdoZXJlIGluIHRoZSBmaXJtLCBTaXggU2lnbWEgcmVtYWluZWQgaW4gdXNlXCIuIiwiNDAiOiLQodC10LrRhtC40Y8gRzog0YHQutCw0LfQsNC90L4sINGH0YLQviDQvNC10L3QtdC00LbQtdGA0L7QsiDQstC10YDQvdGD0LvQuCwg0L3QviDQviDQv9GA0L7QtNCw0LbQsNGFINC/0L7RgdC70LUg0Y3RgtC+0LPQviDQvdC40YfQtdCz0L4g0L3QtdGCLiJ9fQ==";
+</script>
+<script>
+(function () {
+    'use strict';
+    var T = window.TEST;
+    var KEY = {};
+    try { KEY = JSON.parse(decodeURIComponent(escape(atob(window.TEST_KEY || '')))); } catch (e) { KEY = {}; }
+
+    // ---------- helpers ----------
+    function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    function fmt(s) {
+        return esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/(^|[^*])\*(?!\s)(.+?)\*(?!\*)/g, '$1<em>$2</em>');
+    }
+    function el(html) { var d = document.createElement('div'); d.innerHTML = html.trim(); return d.firstChild; }
+    var $ = function (s, r) { return (r || document).querySelector(s); };
+    var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+    var ICON = {
+        play: '<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 0 24 24" width="24px"><path d="M0 0h24v24H0V0z" fill="none"/><path d="M8 5v14l11-7L8 5z"/></svg>',
+        pause: '<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 0 24 24" width="24px"><path d="M0 0h24v24H0V0z" fill="none"/><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>',
+        reset: '<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 0 24 24" width="24px"><path d="M0 0h24v24H0V0z" fill="none"/><path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/></svg>',
+        check: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z" fill="currentColor"/></svg>',
+        tg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z" fill="currentColor"/></svg>',
+        sun: '<svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+        moon: '<svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+    };
+
+
+    // ---------- strategy tips (default, per question type) ----------
+    var TIPS = {
+        tfng: { s: ['Сначала прочитайте утверждение и выделите ключевые слова: имена, числа, даты, редкие слова.', 'Вопросы идут по порядку текста: ответ на вопрос 3 находится между ответами 2 и 4.', 'TRUE: текст говорит то же самое другими словами. FALSE: текст прямо противоречит. NOT GIVEN: в тексте этого просто нет.'],
+                m: ['Не используйте свои знания о мире: важно только то, что написано в тексте.', 'Слова-ловушки: all, always, only, never, most, some. Одно такое слово меняет ответ.', 'Если не можете найти подтверждение или опровержение за 1–2 минуты, это часто NOT GIVEN.'] },
+        ynng: { s: ['YES / NO / NOT GIVEN проверяет мнение автора, а не факты.', 'Ищите оценочные слова: argue, believe, suggest, unfortunately, surprisingly.', 'Вопросы идут по порядку текста.'],
+                m: ['Не путайте мнение автора с мнением других людей, которых он цитирует.', 'NO означает, что автор думает противоположное, а NOT GIVEN означает, что автор об этом не высказывается.'] },
+        mcq:  { s: ['Прочитайте вопрос (stem) без вариантов и найдите нужное место в тексте.', 'Сравните каждый вариант с текстом и вычеркните неверные.', 'Правильный вариант обычно перефразирует текст, а не повторяет его слово в слово.'],
+                m: ['Вариант, где слова совпадают с текстом дословно, часто ловушка.', 'Вариант может быть правдой по тексту, но не отвечать на заданный вопрос.'] },
+        multi:{ s: ['Нужно выбрать ровно столько вариантов, сколько указано в задании.', 'Порядок букв не важен.', 'Проверьте каждый вариант по тексту, не останавливайтесь на первом подходящем.'],
+                m: ['Варианты с частично верной информацией — главная ловушка.', 'Не выбирайте вариант только потому, что в нём есть слово из текста.'] },
+        match:{ s: ['Для заголовков (headings) читайте первое и последнее предложение абзаца: там обычно главная идея.', 'Начинайте с абзацев, в которых вы уверены, и вычёркивайте использованные варианты.', 'Для matching information ответы НЕ идут по порядку текста, поэтому сначала выделите ключевые слова во всех пунктах.'],
+                m: ['Заголовок должен описывать весь абзац, а не одну деталь.', 'Проверьте инструкцию: можно ли использовать букву больше одного раза (any letter more than once).'] },
+        gap:  { s: ['Проверьте лимит слов: ONE WORD ONLY, NO MORE THAN TWO WORDS, AND/OR A NUMBER.', 'Перед поиском определите, какая часть речи нужна: существительное, глагол, число.', 'Ответы обычно идут по порядку текста. Берите слова из текста без изменений.'],
+                m: ['Самая частая ошибка: превышен лимит слов.', 'Проверяйте орфографию и единственное или множественное число (museum / museums).', 'Предложение с вашим словом должно быть грамматически правильным.'] }
+    };
+    function tipBlock(g) {
+        var d = TIPS[g.type] || {}, s = (g.tips && g.tips.length) ? g.tips : (d.s || []);
+        if (!s.length) return '';
+        return '<details class="tip-box"><summary>Советы по стратегии</summary><ul>' + s.map(function (t) { return '<li>' + fmt(t) + '</li>'; }).join('') + '</ul></details>';
+    }
+
+    // ---------- question registry ----------
+    var Q = {};          // qnum -> {part, type, group}
+    var order = [];      // all question numbers in order
+    var multiGroups = [];
+
+    function reg(n, part, type, group) { Q[n] = { part: part, type: type, group: group }; order.push(n); }
+
+    // ---------- rendering ----------
+    function renderPassage(p) {
+        var h = '';
+        (p.passage || []).forEach(function (b) {
+            if (b.t === 'h') h += '<h4 class="text-center">' + fmt(b.text) + '</h4>';
+            else if (b.t === 'sub') h += '<h5>' + fmt(b.text) + '</h5>';
+            else h += '<p>' + (b.label ? '<span class="para-label">' + esc(b.label) + '</span>' : '') + fmt(b.text) + '</p>';
+        });
+        return h;
+    }
+
+    function promptHtml(g) {
+        if (!g.prompt || !g.prompt.length) return '';
+        return '<div class="question-prompt">' + g.prompt.map(function (l) { return '<p>' + fmt(l) + '</p>'; }).join('') + '</div>';
+    }
+
+    function gapLine(text, partIdx, g) {
+        return fmt(text).replace(/\[(\d+)\]/g, function (_, n) {
+            n = +n; reg(n, partIdx, 'gap', g);
+            return '<span class="q-anchor" data-q="' + n + '"><strong>' + n + '</strong> <input type="text" class="answer-input" id="q' + n + '" data-q="' + n + '" autocomplete="off" spellcheck="false" placeholder="' + n + '"></span>';
+        });
+    }
+
+    function renderGroup(g, partIdx) {
+        var h = '<div class="question" data-q-start="' + g.from + '" data-q-end="' + g.to + '">';
+        h += '<div class="question-prompt"><p><strong>Questions ' + g.from + (g.to !== g.from ? '-' + g.to : '') + '</strong></p>' +
+            (g.prompt || []).map(function (l) { return '<p>' + fmt(l) + '</p>'; }).join('') + '</div>' + tipBlock(g);
+
+        if (g.type === 'tfng' || g.type === 'ynng') {
+            var opts = g.type === 'tfng' ? ['TRUE', 'FALSE', 'NOT GIVEN'] : ['YES', 'NO', 'NOT GIVEN'];
+            g.items.forEach(function (it) {
+                reg(it.q, partIdx, 'radio', g);
+                h += '<div class="tf-question q-anchor" data-q="' + it.q + '"><div class="tf-question-line"><span class="tf-question-number">' + it.q + '</span><span class="tf-question-text">' + fmt(it.text) + '</span></div><div class="tf-options">' +
+                    opts.map(function (o) { return '<label class="tf-option"><input type="radio" name="q' + it.q + '" value="' + o + '"> ' + o + '</label>'; }).join('') + '</div></div>';
+            });
+        } else if (g.type === 'mcq') {
+            g.items.forEach(function (it) {
+                reg(it.q, partIdx, 'radio', g);
+                h += '<div class="tf-question q-anchor" data-q="' + it.q + '"><div class="tf-question-line"><span class="tf-question-number">' + it.q + '</span><span class="tf-question-text">' + fmt(it.text) + '</span></div><div class="tf-options">' +
+                    it.options.map(function (o) { return '<label class="tf-option"><input type="radio" name="q' + it.q + '" value="' + esc(o.key) + '"><span class="opt-letter">' + esc(o.key) + '</span><span>' + fmt(o.text) + '</span></label>'; }).join('') + '</div></div>';
+            });
+        } else if (g.type === 'multi') {
+            var qs = []; for (var i = g.from; i <= g.to; i++) { qs.push(i); reg(i, partIdx, 'multi', g); }
+            g.qs = qs; multiGroups.push(g);
+            h += '<div class="tf-question q-anchor multi-block" data-q="' + g.from + '" data-qs="' + qs.join(',') + '"><div class="tf-question-line"><span class="tf-question-number">' + g.from + '–' + g.to + '</span><span class="tf-question-text">' + fmt(g.text || '') + '</span></div>' +
+                '<div class="multi-note">Select ' + qs.length + ' answers.</div><div class="tf-options">' +
+                g.options.map(function (o) { return '<label class="tf-option"><input type="checkbox" name="m' + g.from + '" value="' + esc(o.key) + '"><span class="opt-letter">' + esc(o.key) + '</span><span>' + fmt(o.text) + '</span></label>'; }).join('') + '</div></div>';
+        } else if (g.type === 'match') {
+            if (g.options && g.options.length) {
+                h += '<div class="match-box">' + (g.listTitle ? '<h4>' + fmt(g.listTitle) + '</h4>' : '') +
+                    g.options.map(function (o) { return '<p><strong>' + esc(o.key) + '</strong>&nbsp;&nbsp;' + fmt(o.text) + '</p>'; }).join('') + '</div>';
+            }
+            g.items.forEach(function (it) {
+                reg(it.q, partIdx, 'select', g);
+                h += '<div class="match-item q-anchor" data-q="' + it.q + '"><span class="tf-question-number">' + it.q + '</span><span class="tf-question-text">' + fmt(it.text) + '</span>' +
+                    '<select class="match-select" id="q' + it.q + '" data-q="' + it.q + '"><option value=""></option>' +
+                    g.options.map(function (o) { return '<option value="' + esc(o.key) + '">' + esc(o.key) + '</option>'; }).join('') + '</select></div>';
+            });
+        } else if (g.type === 'gap') {
+            h += '<div class="summary-text">';
+            var tbl = null;
+            g.lines.forEach(function (ln) {
+                if (/^\|/.test(ln)) {
+                    var cells = ln.replace(/^\||\|$/g, '').split('|');
+                    if (!tbl) tbl = '<table class="gap-table">';
+                    tbl += '<tr>' + cells.map(function (c) { return '<td>' + gapLine(c.trim(), partIdx, g) + '</td>'; }).join('') + '</tr>';
+                    return;
+                }
+                if (tbl) { h += tbl + '</table>'; tbl = null; }
+                if (/^## /.test(ln)) h += '<h4>' + gapLine(ln.slice(3), partIdx, g) + '</h4>';
+                else if (/^- /.test(ln)) h += '<p>•&nbsp;' + gapLine(ln.slice(2), partIdx, g) + '</p>';
+                else h += '<p>' + gapLine(ln, partIdx, g) + '</p>';
+            });
+            if (tbl) h += tbl + '</table>';
+            h += '</div>';
+        }
+        return h + '</div>';
+    }
+
+    function build() {
+        document.title = T.title || 'IELTS Reading Practice';
+        var parts = T.parts || [];
+        var body = document.body;
+        body.setAttribute('data-theme', 'light');
+
+        var header = '<div class="header"><div class="header-left"><img src="https://d2snzxottmona5.cloudfront.net/releases/3.46.0/images/logo/ielts.svg" alt="IELTS" class="ielts-logo" onerror="this.outerHTML=\'<span class=&quot;ielts-wordmark&quot;>IELTS</span>\'">' +
+            '<a href="https://t.me/missaimeeielts" target="_blank" class="telegram-link">' + ICON.tg + '@missaimeeielts</a>' +
+            '</div>' +
+            '<div class="header-right"><div class="timer-container"><span class="timer-display">60:00</span><div class="timer-controls">' +
+            '<button id="timer-toggle-btn" title="Pause/Resume Timer">' + ICON.pause + '</button><button id="timer-reset-btn" title="Reset Timer">' + ICON.reset + '</button></div>' +
+            '<button class="dark-mode-btn" id="dark-mode-toggle" title="Toggle Dark Mode">' + ICON.sun + ICON.moon + '</button></div></div></div>';
+
+        var panes = '';
+        parts.forEach(function (p, i) {
+            var qh = (p.groups || []).map(function (g) { return renderGroup(g, i); }).join('');
+            panes += '<div class="part-pane' + (i ? ' hidden-part' : '') + '" data-part="' + i + '">' +
+                '<div class="part-header"><p><strong>Part ' + (i + 1) + '</strong></p><p>' + fmt(p.instruction || '') + '</p></div>' +
+                '<div class="panels-container"><div class="passage-panel"><div class="reading-passage">' + renderPassage(p) + '</div></div>' +
+                '<div class="resizer"></div><div class="questions-panel"><div class="question-set"><div class="questions-container">' + qh + '</div></div></div></div></div>';
+        });
+
+        var footer = '<nav class="nav-row perScorableItem" aria-label="Questions"><div class="footer-parts">';
+        parts.forEach(function (p, i) {
+            var nums = order.filter(function (n) { return Q[n].part === i; });
+            footer += '<div class="footer__questionWrapper___1tZ46' + (i ? '' : ' selected') + '" data-part="' + i + '"><button class="footer__questionNo___3WNct" data-goto-part="' + i + '"><span><span class="section-prefix">Part </span><span class="sectionNr">' + (i + 1) + '</span> <span class="attemptedCount" data-count-part="' + i + '">0 of ' + nums.length + '</span></span></button>' +
+                '<div class="footer__subquestionWrapper___9GgoP">' + nums.map(function (n) { return '<button class="subQuestion scorable-item" data-nav="' + n + '"><span class="sr-only">Question ' + n + '</span><span aria-hidden="true">' + n + '</span></button>'; }).join('') + '</div></div>';
+        });
+        footer += '</div><button id="deliver-button" class="footer__deliverButton___3FM07">' + ICON.check + '<span>Submit Answers</span></button></nav>';
+
+        var arrows = '<div class="nav-arrows"><button class="nav-arrow prev" id="prevBtn" aria-label="Previous question"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
+            '<button class="nav-arrow next" id="nextBtn" aria-label="Next question"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>';
+
+        var menu = '<div id="contextMenu" class="context-menu"><div class="context-menu-item" data-act="hl">Highlight</div><div class="context-menu-item" data-act="clear">Clear</div><div class="context-menu-item" data-act="clearall">Clear all</div></div>';
+
+        var modal = '<div id="results-modal" class="modal-overlay hidden"><div class="modal-content"><button class="modal-close-btn" data-close>&times;</button><div id="modal-body"></div></div></div>';
+
+        body.innerHTML = header + '<div class="main-container" id="main-container">' + panes + '</div>' + arrows + footer + menu + modal;
+    }
+
+    // ---------- state / navigation ----------
+    var current = null, currentPart = 0, submitted = false;
+
+    function showPart(i) {
+        currentPart = i;
+        $$('.part-pane').forEach(function (p) { p.classList.toggle('hidden-part', +p.dataset.part !== i); });
+        $$('.footer__questionWrapper___1tZ46').forEach(function (w) { w.classList.toggle('selected', +w.dataset.part === i); });
+    }
+
+    function anchorOf(n) {
+        var a = $('.q-anchor[data-q="' + n + '"]');
+        if (!a) a = $$('.multi-block').filter(function (b) { return b.dataset.qs.split(',').indexOf(String(n)) >= 0; })[0];
+        return a;
+    }
+
+    function goTo(n, noFocus) {
+        if (!Q[n]) return;
+        if (Q[n].part !== currentPart) showPart(Q[n].part);
+        current = n;
+        $$('.active-question').forEach(function (e) { e.classList.remove('active-question'); });
+        $$('.subQuestion.active').forEach(function (e) { e.classList.remove('active'); });
+        var a = anchorOf(n);
+        if (a) {
+            a.classList.add('active-question');
+            var r = a.getBoundingClientRect(), panel = a.closest('.questions-panel');
+            if (panel) { var pr = panel.getBoundingClientRect(); if (r.top < pr.top || r.bottom > pr.bottom) a.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+            if (!noFocus) { var inp = a.querySelector('input[type=text], select'); if (inp && document.activeElement !== inp) inp.focus({ preventScroll: true }); }
+        }
+        var b = $('.subQuestion[data-nav="' + n + '"]'); if (b) b.classList.add('active');
+    }
+
+    function step(d) {
+        var i = order.indexOf(current); if (i < 0) i = 0;
+        var j = Math.min(order.length - 1, Math.max(0, i + d));
+        goTo(order[j]);
+    }
+
+    // ---------- answers ----------
+    function userAnswer(n) {
+        var q = Q[n];
+        if (q.type === 'gap' || q.type === 'select') { var e = document.getElementById('q' + n); return e ? e.value.trim() : ''; }
+        if (q.type === 'radio') { var c = $('input[name="q' + n + '"]:checked'); return c ? c.value : ''; }
+        if (q.type === 'multi') return $$('input[name="m' + q.group.from + '"]:checked').map(function (c) { return c.value; });
+        return '';
+    }
+    function isAnswered(n) {
+        var q = Q[n], a = userAnswer(n);
+        if (q.type === 'multi') { var idx = q.group.qs.indexOf(n); return a.length > idx; }
+        return !!a;
+    }
+
+    function updateIndicators() {
+        order.forEach(function (n) { var b = $('.subQuestion[data-nav="' + n + '"]'); if (b && !submitted) b.classList.toggle('answered', isAnswered(n)); });
+        (T.parts || []).forEach(function (p, i) {
+            var nums = order.filter(function (n) { return Q[n].part === i; });
+            var c = $('[data-count-part="' + i + '"]'); if (c) c.textContent = nums.filter(isAnswered).length + ' of ' + nums.length;
+        });
+    }
+
+    function norm(s) { return String(s || '').toLowerCase().replace(/[’‘`]/g, "'").replace(/[^a-z0-9'\s-]/g, ' ').replace(/-/g, ' ').replace(/\s+/g, ' ').trim(); }
+    function variants(ans) {
+        var out = [];
+        String(ans).split('/').forEach(function (a) {
+            a = a.trim(); if (!a) return;
+            if (/\(.+?\)/.test(a)) { out.push(a.replace(/\((.+?)\)/g, '$1')); out.push(a.replace(/\(.+?\)/g, '')); } else out.push(a);
+        });
+        return out.map(norm);
+    }
+
+    // ---------- grading ----------
+    // Gaps marked "~ 4, 5" accept their answers in any order: each key is given to the
+    // question where the student wrote it, and the unused keys go to the remaining questions.
+    function eitherOrderKeys() {
+        var K = {};
+        Object.keys(KEY).forEach(function (n) { K[n] = KEY[n]; });
+        (KEY._any || []).forEach(function (nums) {
+            var left = nums.map(function (n) { return KEY[n]; }), open = [];
+            nums.forEach(function (n) {
+                var u = norm(userAnswer(n)), hit = -1;
+                left.forEach(function (k, i) { if (hit < 0 && u && variants(k).indexOf(u) >= 0) hit = i; });
+                if (hit >= 0) K[n] = left.splice(hit, 1)[0]; else open.push(n);
+            });
+            open.forEach(function (n) { K[n] = left.shift(); });
+        });
+        return K;
+    }
+    function grade() {
+        var rows = [], score = 0, scored = 0;
+        multiGroups.forEach(function (g) {
+            var key = KEY['m' + g.from]; if (!key) return;
+            var user = userAnswer(g.from), hits = user.filter(function (u) { return key.indexOf(u) >= 0; }).length;
+            g._hits = hits; g._key = key;
+        });
+        var K = eitherOrderKeys();
+        order.forEach(function (n) {
+            var q = Q[n], ua = userAnswer(n), ok = null, keyText = '', shown = '';
+            if (q.type === 'multi') {
+                var g = q.group, idx = g.qs.indexOf(n);
+                shown = idx === 0 ? (ua.join(', ') || '') : '';
+                if (g._key) { ok = idx < g._hits; keyText = idx === 0 ? g._key.join(', ') : '(see ' + g.from + ')'; if (idx > 0) shown = '(see ' + g.from + ')'; }
+            } else {
+                shown = ua;
+                var k = K[n];
+                if (k != null && k !== '') {
+                    keyText = k;
+                    if (q.type === 'gap') ok = ua !== '' && variants(k).indexOf(norm(ua)) >= 0;
+                    else ok = String(ua).toUpperCase() === String(k).toUpperCase();
+                }
+            }
+            if (ok !== null) { scored++; if (ok) score++; }
+            rows.push({ n: n, user: shown, key: keyText, ok: ok });
+        });
+        return { rows: rows, score: score, scored: scored };
+    }
+
+    function band(score, total) {
+        if (total !== 40) return null;
+        var ac = [[39, '9.0'], [37, '8.5'], [35, '8.0'], [33, '7.5'], [30, '7.0'], [27, '6.5'], [23, '6.0'], [19, '5.5'], [15, '5.0'], [13, '4.5'], [10, '4.0'], [8, '3.5'], [6, '3.0'], [4, '2.5'], [0, '< 2.5']];
+        var gt = [[40, '9.0'], [39, '8.5'], [37, '8.0'], [36, '7.5'], [34, '7.0'], [32, '6.5'], [30, '6.0'], [27, '5.5'], [23, '5.0'], [19, '4.5'], [15, '4.0'], [12, '3.5'], [9, '3.0'], [6, '2.5'], [0, '< 2.5']];
+        var t = (T.module === 'general') ? gt : ac;
+        for (var i = 0; i < t.length; i++) if (score >= t[i][0]) return t[i][1];
+    }
+
+    function openModal(html) { $('#modal-body').innerHTML = html; $('#results-modal').classList.remove('hidden'); }
+    function closeModal() { $('#results-modal').classList.add('hidden'); }
+
+    function askSubmit() {
+        if (submitted) { showResults(); return; }
+        var left = order.filter(function (n) { return !isAnswered(n); }).length;
+        openModal('<h2>Submit answers?</h2><div class="confirm-box"><p>' + (left ? 'You have <strong>' + left + '</strong> unanswered question' + (left > 1 ? 's' : '') + '.' : 'All questions are answered.') + '</p><p>After submitting you will not be able to change your answers.</p>' +
+            '<label class="student-name">Your name / Ваше имя<input type="text" id="student-name" autocomplete="name" placeholder="Name Surname" value="' + esc(getName()) + '"></label></div>' +
+            '<div class="results-actions"><button data-close>Back to test</button><button class="primary" data-act="submit">Submit Answers</button></div>');
+    }
+
+    var lastResult = null;
+    function getName() { try { return localStorage.getItem('ielts_student_name') || ''; } catch (e) { return ''; } }
+    function setName(v) { try { localStorage.setItem('ielts_student_name', v); } catch (e) {} }
+    function submit() {
+        var ni = document.getElementById('student-name');
+        if (ni && !ni.value.trim()) { ni.classList.add('need'); ni.focus(); return; }
+        if (ni) setName(ni.value.trim());
+        submitted = true;
+        clearInterval(timer); running = false;
+        $$('input, select', $('#main-container')).forEach(function (i) { i.disabled = true; });
+        var r = grade(); lastResult = r;
+        r.rows.forEach(function (row) {
+            var q = Q[row.n], b = $('.subQuestion[data-nav="' + row.n + '"]');
+            if (b) { b.classList.remove('answered', 'active'); if (row.ok === null) b.classList.add('unscored'); else b.classList.add(row.ok ? 'correct' : 'incorrect'); }
+            if (row.ok === null) return;
+            if (q.type === 'gap' || q.type === 'select') {
+                var inp = document.getElementById('q' + row.n);
+                inp.classList.add(row.ok ? 'correct' : 'incorrect');
+                if (!row.ok) inp.insertAdjacentHTML('afterend', '<span class="correct-answer-display">➜ ' + esc(String(row.key).split('/')[0].replace(/[()]/g, '').trim()) + '</span>');
+            } else if (q.type === 'radio') {
+                $$('input[name="q' + row.n + '"]').forEach(function (i) {
+                    var lab = i.closest('.tf-option');
+                    if (i.checked) lab.classList.add(row.ok ? 'correct' : 'incorrect');
+                    else if (!row.ok && i.value.toUpperCase() === String(row.key).toUpperCase()) lab.classList.add('correct-answer-highlight');
+                });
+            }
+        });
+        multiGroups.forEach(function (g) {
+            if (!g._key) return;
+            $$('input[name="m' + g.from + '"]').forEach(function (i) {
+                var lab = i.closest('.tf-option'), inKey = g._key.indexOf(i.value) >= 0;
+                if (i.checked) lab.classList.add(inKey ? 'correct' : 'incorrect');
+                else if (inKey) lab.classList.add('correct-answer-highlight');
+            });
+        });
+        // explanations for wrong answers
+        var EX = KEY._ex || {};
+        r.rows.forEach(function (row) {
+            if (row.ok !== false || !EX[row.n]) return;
+            var a = anchorOf(row.n); if (!a) return;
+            var host = Q[row.n].type === 'gap' ? a.closest('p, td, h4') || a : a;
+            host.insertAdjacentHTML('afterend', '<div class="explain-box"><strong>' + row.n + ':</strong> ' + fmt(EX[row.n]) + '</div>');
+        });
+        var btn = $('#deliver-button'); btn.innerHTML = ICON.check + '<span>My Result</span>';
+        btn.style.backgroundColor = '#4CAF50'; btn.style.color = '#fff'; btn.style.borderColor = '#4CAF50';
+        r.spent = total - left; r.name = getName(); r.when = new Date();
+        Report.send(r); showResults();
+    }
+
+    function showResults() {
+        var r = lastResult, wrong = r.scored - r.score, unscored = r.rows.length - r.scored;
+        var bd = band(r.score, r.scored);
+        var h = '<h2>Results</h2><div class="results-summary"><p>Score:<span>' + r.score + ' / ' + r.scored + '</span></p><p>Correct:<span style="color:var(--correct-color)">' + r.score + '</span></p><p>Incorrect:<span style="color:var(--incorrect-color)">' + wrong + '</span></p>' +
+            (bd ? '<p>IELTS Band:<span>' + bd + '</span></p>' : '<p>Result:<span>' + (r.scored ? Math.round(100 * r.score / r.scored) : 0) + '%</span></p>') + '</div>' +
+            (unscored ? '<p class="results-note">' + unscored + ' question(s) have no answer key and were not scored.</p>' : '') +
+            '<div class="results-details-container">' + r.rows.map(function (row) {
+                var st = row.ok === null ? '<span class="status-badge na">No key</span>' : '<span class="status-badge ' + (row.ok ? 'ok' : 'bad') + '">' + (row.ok ? 'Correct' : 'Incorrect') + '</span>';
+                return '<div class="result-row ' + (row.ok === null ? '' : row.ok ? 'correct' : 'incorrect') + '"><span class="q-num">' + row.n + '</span><span class="user-ans">' + (esc(row.user) || 'Not answered') + '</span><span class="correct-ans' + (row.ok === null ? ' nokey' : '') + '">' + (esc(row.key) || '—') + '</span>' + st + '</div>';
+            }).join('') + '</div>' +
+            mistakesHtml(r) +
+            '<div class="results-actions"><button data-close>Review answers</button><button class="primary" data-act="retry">Try Again</button></div>' +
+            Report.html() +
+            '<a class="tg-cta" href="https://t.me/missaimeeielts" target="_blank" rel="noopener">' + ICON.tg + '<span>Больше тестов и разборов в Telegram: <strong>@missaimeeielts</strong></span></a>';
+        openModal(h);
+    }
+
+    var TYPE_NAME = { tfng: 'TRUE / FALSE / NOT GIVEN', ynng: 'YES / NO / NOT GIVEN', mcq: 'Multiple choice', multi: 'Multiple choice (several answers)', match: 'Matching', gap: 'Completion / short answer' };
+    function mistakesHtml(r) {
+        var by = {};
+        r.rows.forEach(function (row) {
+            if (row.ok !== false) return;
+            var g = Q[row.n].group, t = g.type;
+            by[t] = by[t] || { n: 0, qs: [], g: g }; by[t].n++; by[t].qs.push(row.n);
+        });
+        var keys = Object.keys(by); if (!keys.length) return '<div class="mistakes"><h3>Разбор ошибок</h3><p>Ошибок нет. Отличная работа!</p></div>';
+        keys.sort(function (a, b) { return by[b].n - by[a].n; });
+        return '<div class="mistakes"><h3>Разбор ошибок</h3>' + keys.map(function (t) {
+            var m = (TIPS[t] || {}).m || [];
+            return '<div class="mistake-type"><p><strong>' + TYPE_NAME[t] + '</strong>: ' + by[t].n + ' mistake' + (by[t].n > 1 ? 's' : '') + ' (Q ' + by[t].qs.join(', ') + ')</p>' +
+                (m.length ? '<ul>' + m.map(function (x) { return '<li>' + fmt(x) + '</li>'; }).join('') + '</ul>' : '') + '</div>';
+        }).join('') + '<p class="results-note">Нажмите «Review answers», чтобы увидеть пояснения рядом с вопросами.</p></div>';
+    }
+
+    function retry() {
+        submitted = false; lastResult = null; Report.reset();
+        $$('input, select', $('#main-container')).forEach(function (i) { i.disabled = false; if (i.type === 'radio' || i.type === 'checkbox') i.checked = false; else i.value = ''; i.classList.remove('correct', 'incorrect'); });
+        $$('.correct-answer-display, .explain-box').forEach(function (e) { e.remove(); });
+        $$('.tf-option').forEach(function (e) { e.classList.remove('correct', 'incorrect', 'correct-answer-highlight'); });
+        $$('.subQuestion').forEach(function (e) { e.classList.remove('correct', 'incorrect', 'unscored', 'answered'); });
+        $$('.highlight').forEach(unwrap);
+        var btn = $('#deliver-button'); btn.innerHTML = ICON.check + '<span>Submit Answers</span>'; btn.removeAttribute('style');
+        closeModal(); resetTimer(); startTimer(); updateIndicators(); goTo(order[0]);
+        $$('.passage-panel, .questions-panel').forEach(function (p) { p.scrollTop = 0; });
+    }
+
+    // ---------- report to teacher (Telegram) ----------
+    var Report = (function () {
+        var REPORT_CFG = { bot: '9045710382:AAGHmrISm9X_NftzCM21Flkc0keiKxhGq0w', chat: '1684005115' }; // teacher's Telegram bot: { bot: '<token>', chat: '<chat id>' }
+        var C = T.report || REPORT_CFG, state = 'idle', text = '';
+        var user = C.username || 'missaimeeielts';
+        function pad(n) { return (n < 10 ? '0' : '') + n; }
+        function build(r) {
+            var d = r.when || new Date(), bd = band(r.score, r.scored);
+            var L = ['📝 ' + (T.title || 'IELTS test'), '👤 ' + (r.name || '—'),
+                '📅 ' + pad(d.getDate()) + '.' + pad(d.getMonth() + 1) + '.' + d.getFullYear() + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()),
+                '✅ Score: ' + r.score + ' / ' + r.scored + (bd ? '   Band: ' + bd : ''),
+                '⏱ Time: ' + Math.floor((r.spent || 0) / 60) + ' min ' + pad((r.spent || 0) % 60) + ' s', ''];
+            (T.parts || []).forEach(function (p, i) {
+                var rows = r.rows.filter(function (x) { return Q[x.n].part === i && x.ok !== null; });
+                if (rows.length) L.push('Part ' + (i + 1) + ': ' + rows.filter(function (x) { return x.ok; }).length + ' / ' + rows.length);
+            });
+            var bad = r.rows.filter(function (x) { return x.ok === false; });
+            if (bad.length) {
+                var by = {};
+                bad.forEach(function (x) { var t = Q[x.n].group.type; by[t] = (by[t] || 0) + 1; });
+                L.push('', '📊 Mistakes by type: ' + Object.keys(by).map(function (t) { return TYPE_NAME[t] + ' ' + by[t]; }).join(', '));
+                var real = bad.filter(function (x) { return !/^\(see/.test(String(x.key)); });
+                var blank = real.filter(function (x) { return !String(x.user || '').trim(); }).map(function (x) { return x.n; });
+                var wrong = real.filter(function (x) { return String(x.user || '').trim(); });
+                if (wrong.length) { L.push('', '❌ Wrong answers (student → correct):'); wrong.forEach(function (x) { L.push(x.n + ': «' + String(x.user).trim() + '» → ' + String(x.key).split('/')[0].trim()); }); }
+                if (blank.length) L.push('', '⬜ Not answered: ' + blank.join(', '));
+            } else L.push('', '🎉 No mistakes');
+            return L.join('\n');
+        }
+        function shareUrl() { var t = text.length > 1800 ? text.slice(0, 1800) + '\n…' : text; return 'https://t.me/' + user + '?text=' + encodeURIComponent(t); }
+        function paint() {
+            var e = document.getElementById('report-box'); if (!e) return;
+            var btn = '<a class="tg-send" href="' + esc(shareUrl()) + '" target="_blank" rel="noopener">' + ICON.tg + '<span>Отправить результат учителю</span></a>';
+            if (state === 'sending') e.innerHTML = '<p class="report-status">Отправляю отчёт учителю…</p>';
+            else if (state === 'sent') e.innerHTML = '<p class="report-status ok">✓ Отчёт отправлен учителю в Telegram</p>';
+            else if (state === 'failed') e.innerHTML = '<p class="report-status bad">Не удалось отправить автоматически. Нажмите кнопку и отправьте сообщение:</p>' + btn;
+            else e.innerHTML = btn;
+        }
+        function send(r) {
+            text = build(r);
+            if (C.bot && C.chat) {
+                state = 'sending'; paint();
+                var body = new URLSearchParams(); body.append('chat_id', C.chat); body.append('text', text);
+                fetch('https://api.telegram.org/bot' + C.bot + '/sendMessage', { method: 'POST', body: body })
+                    .then(function (res) { return res.json(); })
+                    .then(function (j) { state = j && j.ok ? 'sent' : 'failed'; paint(); })
+                    .catch(function () { state = 'failed'; paint(); });
+            } else if (C.relay) {
+                state = 'sending'; paint();
+                fetch(C.relay, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ text: text }) })
+                    .then(function () { state = 'sent'; paint(); }).catch(function () { state = 'failed'; paint(); });
+            } else { state = 'manual'; }
+        }
+        function html() { setTimeout(paint, 0); return '<div id="report-box" class="report-box"></div>'; }
+        function reset() { state = 'idle'; text = ''; }
+        return { send: send, html: html, reset: reset };
+    })();
+
+    // ---------- timer ----------
+    var total = (T.minutes || 60) * 60, left = total, timer = null, running = false;
+    function paint() { var m = Math.floor(left / 60), s = left % 60; $('.timer-display').textContent = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s; }
+    function startTimer() {
+        if (running || submitted) return; running = true; $('#timer-toggle-btn').innerHTML = ICON.pause;
+        timer = setInterval(function () { if (left > 0) { left--; paint(); } if (left === 0) { clearInterval(timer); running = false; if (!submitted) submit(); } }, 1000);
+    }
+    function pauseTimer() { clearInterval(timer); running = false; $('#timer-toggle-btn').innerHTML = ICON.play; }
+    function resetTimer() { pauseTimer(); left = total; paint(); }
+
+    // ---------- highlighting ----------
+    var savedRange = null, menuTarget = null;
+    function unwrap(span) { var p = span.parentNode; while (span.firstChild) p.insertBefore(span.firstChild, span); p.removeChild(span); p.normalize(); }
+    function highlight() {
+        if (!savedRange) return;
+        var r = savedRange;
+        // split into text-node pieces so selections across tags work
+        var walker = document.createTreeWalker(r.commonAncestorContainer.nodeType === 1 ? r.commonAncestorContainer : r.commonAncestorContainer.parentNode, NodeFilter.SHOW_TEXT);
+        var nodes = [], nd;
+        while ((nd = walker.nextNode())) if (r.intersectsNode(nd)) nodes.push(nd);
+        nodes.forEach(function (t) {
+            var s = t === r.startContainer ? r.startOffset : 0, e = t === r.endContainer ? r.endOffset : t.length;
+            if (e <= s || !t.nodeValue.slice(s, e).trim() && nodes.length > 1) return;
+            if (t.parentNode.closest && t.parentNode.closest('.highlight')) return;
+            var mid = t.splitText(s); mid.splitText(e - s);
+            var sp = document.createElement('span'); sp.className = 'highlight'; mid.parentNode.insertBefore(sp, mid); sp.appendChild(mid);
+        });
+        window.getSelection().removeAllRanges(); savedRange = null;
+    }
+    function hideMenu() { $('#contextMenu').style.display = 'none'; }
+    function showMenu(x, y) { var m = $('#contextMenu'); m.style.display = 'block'; m.style.left = Math.min(x, window.innerWidth - 160) + window.scrollX + 'px'; m.style.top = y + window.scrollY + 'px'; }
+
+    // ---------- wiring ----------
+    function wire() {
+        $('#dark-mode-toggle').addEventListener('click', function () { var b = document.body; b.setAttribute('data-theme', b.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'); });
+        $('#timer-toggle-btn').addEventListener('click', function () { running ? pauseTimer() : startTimer(); });
+        $('#timer-reset-btn').addEventListener('click', function () { if (!submitted) { resetTimer(); startTimer(); } });
+        $('#prevBtn').addEventListener('click', function () { step(-1); });
+        $('#nextBtn').addEventListener('click', function () { step(1); });
+        $('#deliver-button').addEventListener('click', askSubmit);
+
+        document.addEventListener('click', function (e) {
+            var t = e.target;
+            var nav = t.closest('[data-nav]'); if (nav) { goTo(+nav.dataset.nav); return; }
+            var gp = t.closest('[data-goto-part]'); if (gp) { var i = +gp.dataset.gotoPart; var first = order.filter(function (n) { return Q[n].part === i; })[0]; first ? goTo(first) : showPart(i); return; }
+            if (t.closest('[data-close]') || t.id === 'results-modal') { closeModal(); return; }
+            var act = t.closest('[data-act]');
+            if (act) {
+                var a = act.dataset.act;
+                if (a === 'submit') submit(); else if (a === 'retry') retry();
+                else if (a === 'hl') highlight();
+                else if (a === 'clear') { if (menuTarget) unwrap(menuTarget); }
+                else if (a === 'clearall') $$('.highlight').forEach(unwrap);
+                hideMenu(); return;
+            }
+            if (!t.closest('#contextMenu')) hideMenu();
+            var anc = t.closest('.q-anchor');
+            if (anc) {
+                if (anc.classList.contains('multi-block')) goTo(+anc.dataset.qs.split(',')[0], true);
+                else goTo(+anc.dataset.q, t.tagName === 'INPUT' || t.tagName === 'SELECT' || t.tagName === 'LABEL' || !!t.closest('label'));
+            }
+        });
+        document.addEventListener('focusin', function (e) { var q = e.target.dataset && e.target.dataset.q; if (q && +q !== current) goTo(+q, true); });
+        document.addEventListener('input', updateIndicators);
+        document.addEventListener('change', function (e) {
+            var t = e.target;
+            if (t.type === 'checkbox') {
+                var all = $$('input[name="' + t.name + '"]'), g = Q[+t.name.slice(1)].group;
+                var max = g.qs.length, n = all.filter(function (c) { return c.checked; }).length;
+                all.forEach(function (c) { if (!c.checked) c.disabled = n >= max; });
+            }
+            updateIndicators();
+        });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') { closeModal(); hideMenu(); }
+        });
+
+        // highlight menu: on text selection in passage or questions text
+        document.addEventListener('mouseup', function (e) {
+            if (e.target.closest('#contextMenu')) return;
+            setTimeout(function () {
+                var sel = window.getSelection();
+                if (!sel.rangeCount || sel.isCollapsed) return;
+                var r = sel.getRangeAt(0);
+                var host = (r.commonAncestorContainer.nodeType === 1 ? r.commonAncestorContainer : r.commonAncestorContainer.parentNode);
+                if (host.closest('.tip-box, .explain-box')) return;
+                if (!host.closest('.reading-passage, .question-prompt, .tf-question-text, .summary-text, .match-box')) return;
+                savedRange = r.cloneRange(); menuTarget = null;
+                showMenu(e.clientX + 6, e.clientY + 6);
+            }, 10);
+        });
+        document.addEventListener('contextmenu', function (e) {
+            var h = e.target.closest('.highlight');
+            if (h) { e.preventDefault(); menuTarget = h; savedRange = null; showMenu(e.clientX, e.clientY); }
+        });
+
+        // resizers
+        $$('.resizer').forEach(function (rz) {
+            rz.addEventListener('mousedown', function (e) {
+                e.preventDefault();
+                var cont = rz.parentNode, left = cont.querySelector('.passage-panel'), right = cont.querySelector('.questions-panel');
+                function mv(ev) { var rc = cont.getBoundingClientRect(), x = Math.min(Math.max(ev.clientX - rc.left, 200), rc.width - 210); left.style.flex = '0 0 ' + x + 'px'; right.style.flex = '1 1 0'; }
+                function up() { document.removeEventListener('mousemove', mv); document.removeEventListener('mouseup', up); document.body.style.userSelect = ''; }
+                document.body.style.userSelect = 'none';
+                document.addEventListener('mousemove', mv); document.addEventListener('mouseup', up);
+            });
+        });
+
+        if (window.top === window.self) window.addEventListener('beforeunload', function (e) { if (!submitted && order.some(isAnswered)) { e.preventDefault(); e.returnValue = ''; } });
+    }
+
+    function init() {
+        build(); wire(); paint(); startTimer(); updateIndicators();
+        if (order.length) goTo(order[0], true);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+
+</script>
+</body>
+</html>
