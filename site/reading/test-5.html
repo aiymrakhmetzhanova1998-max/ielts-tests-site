@@ -1,0 +1,1573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reading Test 5</title>
+<style>
+        /* CSS Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            /* LIGHT MODE COLORS (DEFAULT) */
+            --bg-color: #ffffff;
+            --text-color: #000000; /* Changed to black for text */
+            --header-bg: #ffffff;
+            --border-color: #e0e0e0;
+            --panel-bg: #ffffff;
+            --question-bg: #ffffff;
+            --input-bg: #ffffff;
+            --input-border: #bfbfbf;
+            --input-focus: #3581d8;
+            --correct-color: #28a745;
+            --incorrect-color: #dc3545;
+            --highlight-bg: #ffff00;
+            --modal-bg: #ffffff;
+            --nav-bg: #ffffff;
+            --resizer-bg: #f0f0f0;
+            --part-header-bg: #f1f2ec;
+            --timer-bg: #f0f0f0;
+            --link-color: #1e88e5;
+            --shadow-color: rgba(0,0,0,0.1);
+            --table-border: #ddd;
+            --table-header-bg: #007bff;
+            --table-cell-bg: #fafafa;
+            --drop-zone-bg: #f9f9f9;
+            --drag-item-bg: #ffffff;
+            --logo-brightness: 1;
+        }
+        
+        [data-theme="dark"] {
+            /* DARK MODE COLORS (ONLY APPLIED WHEN TOGGLED) */
+            --bg-color: #1a1a1a;
+            --text-color: #e0e0e0;
+            --header-bg: #2d2d2d;
+            --border-color: #444444;
+            --panel-bg: #2d2d2d;
+            --question-bg: #333333;
+            --input-bg: #3a3a3a;
+            --input-border: #555555;
+            --input-focus: #4a90e2;
+            --correct-color: #2ecc71;
+            --incorrect-color: #e74c3c;
+            --highlight-bg: #ffeb3b;
+            --modal-bg: #2d2d2d;
+            --nav-bg: #2d2d2d;
+            --resizer-bg: #444444;
+            --part-header-bg: #3a3a3a;
+            --timer-bg: #444444;
+            --link-color: #64b5f6;
+            --shadow-color: rgba(0,0,0,0.3);
+            --table-border: #555;
+            --table-header-bg: #0056b3;
+            --table-cell-bg: #3a3a3a;
+            --drop-zone-bg: #3a3a3a;
+            --drag-item-bg: #444444;
+            --logo-brightness: 0;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.4;
+            font-size: 16px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        
+        /* Header Styles */
+        .header {
+            background-color: var(--header-bg);
+            padding: 12px 20px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            height: 60px;
+            transition: all 0.3s;
+        }
+        
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .ielts-logo {
+            height: 30px;
+            width: auto;
+            filter: brightness(var(--logo-brightness, 1));
+        }
+        
+        .telegram-link {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+            color: var(--link-color);
+            font-weight: bold;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+        
+        .telegram-link:hover {
+            text-decoration: underline;
+        }
+        
+        /* Timer Container */
+        .timer-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--text-color);
+        }
+        
+        .timer-display {
+            font-weight: 600;
+            min-width: 60px;
+        }
+        
+        .timer-controls {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .timer-controls button,
+        .dark-mode-btn {
+            background: var(--timer-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.2s;
+        }
+        
+        .timer-controls button:hover,
+        .dark-mode-btn:hover {
+            background: var(--border-color);
+            transform: scale(1.05);
+        }
+        
+        .timer-controls button svg,
+        .dark-mode-btn svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--text-color);
+            transition: fill 0.3s;
+        }
+        
+        /* Main Container */
+        .main-container {
+            margin-top: 60px;
+            display: flex;
+            flex-direction: column;
+            background: var(--bg-color);
+            height: calc(100vh - 60px);
+            position: relative;
+        }
+        
+        .panels-container {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+        
+        .passage-panel,
+        .questions-panel {
+            flex: 1;
+            padding: 20px 20px 100px;
+            overflow-y: auto;
+            min-width: 200px;
+            background-color: var(--panel-bg);
+            transition: background-color 0.3s;
+        }
+        
+        .questions-panel {
+            border-left: 1px solid var(--border-color);
+        }
+        
+        /* Resizer */
+        .resizer {
+            width: 10px;
+            cursor: col-resize;
+            background-color: var(--resizer-bg);
+            background-image: url('data:image/svg+xml;charset=UTF-8,<svg xmlns="http://www.w3.org/2000/svg" width="10" height="30" viewBox="0 0 10 30"><path d="M4 11h2v2H4zM4 15h2v2H4zM4 19h2v2H4z" fill="%23888"/></svg>');
+            background-repeat: no-repeat;
+            background-position: center;
+            flex-shrink: 0;
+            flex-grow: 0;
+            transition: background-color 0.3s;
+        }
+        
+        [data-theme="dark"] .resizer {
+            background-image: url('data:image/svg+xml;charset=UTF-8,<svg xmlns="http://www.w3.org/2000/svg" width="10" height="30" viewBox="0 0 10 30"><path d="M4 11h2v2H4zM4 15h2v2H4zM4 19h2v2H4z" fill="%23aaa"/></svg>');
+        }
+        
+        /* Passage Content */
+        .text-center {
+            text-align: center;
+        }
+        
+        .reading-passage h4 {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            text-align: center;
+            color: var(--text-color);
+        }
+        
+        .reading-passage p {
+            margin-bottom: 1.2em;
+            color: var(--text-color);
+        }
+        
+        .reading-passage strong {
+            color: var(--text-color);
+        }
+        
+        /* Question Styles */
+        .question {
+            margin-bottom: 40px;
+        }
+        
+        .question-prompt {
+            margin-bottom: 20px;
+        }
+        
+        .question-prompt p {
+            margin-bottom: 10px;
+            color: var(--text-color);
+        }
+        
+        .question ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .question ul li {
+            margin-bottom: 5px;
+            color: var(--text-color);
+        }
+        
+        /* Answer Inputs */
+        .answer-input {
+            border: 1px solid var(--input-border);
+            border-radius: 4px;
+            background-color: var(--input-bg);
+            padding: 2px 8px;
+            font-size: 16px;
+            text-align: left;
+            font-weight: 700;
+            margin-right: 6px;
+            margin-left: 6px;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.3s, color 0.3s;
+            height: 28px;
+            min-width: 150px;
+            color: var(--text-color);
+        }
+        
+        .answer-input.active-input,
+        .answer-input:focus {
+            border-color: var(--input-focus);
+            border-width: 2px;
+            outline: none;
+        }
+        
+        .answer-input::placeholder {
+            color: var(--text-color);
+            opacity: 0.7;
+            font-weight: 700;
+            text-align: center;
+        }
+        
+        .answer-input.correct {
+            border-color: var(--correct-color);
+            background-color: rgba(40, 167, 69, 0.1);
+        }
+        
+        .answer-input.incorrect {
+            border-color: var(--incorrect-color);
+            background-color: rgba(220, 53, 69, 0.1);
+            color: var(--text-color);
+        }
+        
+        /* Part Header */
+        .part-header {
+            background-color: var(--part-header-bg);
+            padding: 15px 20px;
+            border: 1px solid var(--border-color);
+            text-align: left;
+            margin: 10px 20px;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+        
+        .part-header p {
+            margin: 0;
+            color: var(--text-color);
+        }
+        
+        .part-header p:first-child {
+            margin-bottom: 5px;
+        }
+        
+        /* TRUE/FALSE/NOT GIVEN Questions */
+        .tf-question {
+            margin-bottom: 25px;
+            padding: 10px 0px;
+            border-radius: 4px;
+            transition: border-color 0.3s, background-color 0.3s;
+        }
+        
+        .tf-question-line {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            padding: 5px 0px;
+            border-radius: 4px;
+        }
+        
+        .tf-question-number {
+            border: 2px solid var(--border-color);
+            padding: 2px 8px;
+            margin-right: 10px;
+            border-radius: 3px;
+            font-weight: bold;
+            transition: border-color 0.3s;
+            display: inline-block;
+            background-color: var(--input-bg);
+            color: var(--text-color);
+        }
+        
+        .tf-question.active-question .tf-question-number {
+            border-color: var(--input-focus);
+        }
+        
+        .tf-question-text {
+            padding-top: 3px;
+            color: var(--text-color);
+        }
+        
+        .tf-options {
+            padding-left: 5px;
+        }
+        
+        .tf-option {
+            display: block;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            padding: 10px 12px;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+            background-color: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            margin-bottom: 5px;
+            color: var(--text-color);
+        }
+        
+        .tf-option:hover {
+            background-color: var(--part-header-bg);
+        }
+        
+        .tf-option:has(input[type="radio"]:checked) {
+            background-color: rgba(74, 144, 226, 0.2);
+            border-color: var(--input-focus);
+        }
+        
+        .tf-option.correct {
+            background-color: rgba(40, 167, 69, 0.2) !important;
+            border-color: var(--correct-color) !important;
+        }
+        
+        .tf-option.incorrect {
+            background-color: rgba(220, 53, 69, 0.2) !important;
+            border-color: var(--incorrect-color) !important;
+        }
+        
+        .tf-option input[type="radio"] {
+            margin-right: 10px;
+            transform: scale(1.2);
+            accent-color: var(--input-focus);
+        }
+        
+        /* Navigation Arrows */
+        .nav-arrows {
+            position: fixed;
+            bottom: 100px;
+            right: 20px;
+            display: flex;
+            gap: 6px;
+            z-index: 101;
+        }
+        
+        .nav-arrow {
+            width: 48px;
+            height: 48px;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            font-weight: 700;
+            color: #fff;
+            transition: transform 0.1s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 2px 6px var(--shadow-color);
+            outline: none;
+            border-radius: 50%;
+        }
+        
+        .nav-arrow.prev { background-color: #4b5563; }
+        .nav-arrow.next { background-color: #000000; }
+        
+        [data-theme="dark"] .nav-arrow.prev { background-color: #6b7280; }
+        [data-theme="dark"] .nav-arrow.next { background-color: #333333; }
+        
+        .nav-arrow:hover { transform: translateY(-1px); }
+        .nav-arrow:active { transform: translateY(0); }
+        
+        /* Bottom Navigation */
+        .nav-row {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--nav-bg);
+            padding: 0;
+            display: flex;
+            align-items: center;
+            height: 80px;
+            z-index: 100;
+            border-top: 1px solid var(--border-color);
+            transition: all 0.3s;
+        }
+        
+        .footer__questionWrapper___1tZ46 {
+            display: flex;
+            align-items: center;
+            margin-right: 20px;
+        }
+        
+        .footer__questionNo___3WNct {
+            background: none;
+            border: none;
+            padding: 10px 15px;
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-color);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: background-color 0.2s;
+            border-radius: 4px;
+        }
+        
+        .footer__questionNo___3WNct:hover {
+            background-color: var(--part-header-bg);
+        }
+        
+        .section-prefix {
+            font-size: 16px;
+            color: var(--text-color);
+        }
+        
+        .sectionNr {
+            font-size: 16px;
+            font-weight: bold;
+            color: var(--text-color);
+        }
+        
+        .attemptedCount {
+            font-size: 14px;
+            color: var(--text-color);
+            opacity: 0.7;
+            margin-left: 5px;
+            font-weight: 400;
+        }
+        
+        .footer__subquestionWrapper___9GgoP {
+            display: none;
+            gap: 2px;
+            margin-left: 10px;
+        }
+        
+        .footer__questionWrapper___1tZ46.selected .footer__subquestionWrapper___9GgoP {
+            display: flex;
+        }
+        
+        .subQuestion {
+            width: 32px;
+            height: 32px;
+            border: 1px solid var(--border-color);
+            background: var(--input-bg);
+            color: var(--text-color);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            border-radius: 2px;
+        }
+        
+        .subQuestion:hover {
+            background-color: var(--part-header-bg);
+            border-color: var(--input-focus);
+        }
+        
+        .subQuestion.answered {
+            background-color: var(--part-header-bg);
+            border-color: var(--border-color);
+        }
+        
+        .subQuestion.correct {
+            background-color: var(--correct-color);
+            color: white;
+            border-color: var(--correct-color);
+        }
+        
+        .subQuestion.incorrect {
+            background-color: var(--incorrect-color);
+            color: white;
+            border-color: var(--incorrect-color);
+        }
+        
+        .subQuestion.active {
+            background-color: var(--input-focus);
+            color: white;
+            border-color: var(--input-focus);
+        }
+        
+        /* Submit Button */
+        .footer__deliverButton___3FM07 {
+            margin-left: auto;
+            margin-right: 20px;
+            background-color: var(--part-header-bg);
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            padding: 10px 16px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: transform 0.08s ease, background-color 0.2s ease, border-color 0.2s ease;
+            min-width: 160px;
+            justify-content: center;
+            border-radius: 4px;
+        }
+        
+        .footer__deliverButton___3FM07:hover {
+            background-color: var(--border-color);
+        }
+        
+        .footer__deliverButton___3FM07:active {
+            transform: translateY(1px);
+        }
+        
+        .footer__deliverButton___3FM07:disabled {
+            background: var(--part-header-bg);
+            opacity: 0.5;
+            color: var(--text-color);
+            cursor: not-allowed;
+            border-color: var(--border-color);
+        }
+        
+        /* Hidden Class */
+        .hidden {
+            display: none !important;
+        }
+        
+        /* Context Menu */
+        .context-menu {
+            position: absolute;
+            background: var(--modal-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            box-shadow: 0 4px 12px var(--shadow-color);
+            z-index: 1000;
+            display: none;
+            min-width: 140px;
+        }
+        
+        .context-menu-item {
+            padding: 12px 16px;
+            cursor: pointer;
+            font-size: 16px;
+            border-bottom: 1px solid var(--border-color);
+            transition: background-color 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-color);
+        }
+        
+        .context-menu-item:hover {
+            background-color: var(--part-header-bg);
+        }
+        
+        .context-menu-item:last-child {
+            border-bottom: none;
+        }
+        
+        /* Highlighting */
+        .highlight {
+            background-color: var(--highlight-bg);
+            color: #000;
+        }
+        
+        .comment-highlight {
+            background-color: #90EE90;
+            position: relative;
+            cursor: help;
+            color: #000;
+        }
+        
+        /* Results Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(17, 24, 39, 0.6);
+            backdrop-filter: blur(3px);
+            z-index: 2000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-overlay.hidden {
+            display: none;
+        }
+        
+        .modal-content {
+            background: var(--modal-bg);
+            padding: 24px;
+            border-radius: 14px;
+            width: 92%;
+            max-width: 780px;
+            max-height: 86vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 20px 60px var(--shadow-color);
+            color: var(--text-color);
+        }
+        
+        .modal-close-btn {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: var(--text-color);
+        }
+        
+        .modal-content h2 {
+            text-align: center;
+            margin-bottom: 18px;
+            color: var(--text-color);
+        }
+        
+        .results-summary {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-bottom: 16px;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 12px;
+        }
+        
+        .results-summary p {
+            margin: 0;
+            font-size: 14px;
+            color: var(--text-color);
+        }
+        
+        .results-summary p span {
+            display: inline-block;
+            padding: 4px 10px;
+            margin-left: 6px;
+            border-radius: 999px;
+            background: var(--part-header-bg);
+            font-weight: 700;
+            color: var(--text-color);
+        }
+        
+        .results-details-container {
+            overflow-y: auto;
+            padding-right: 10px;
+            border-radius: 8px;
+        }
+        
+        .result-row {
+            display: grid;
+            grid-template-columns: 56px 1fr 1fr 120px;
+            gap: 12px;
+            padding: 10px 8px;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 15px;
+            align-items: center;
+        }
+        
+        .result-row.correct {
+            background-color: rgba(40, 167, 69, 0.1);
+        }
+        
+        .result-row.incorrect {
+            background-color: rgba(220, 53, 69, 0.1);
+        }
+        
+        .result-row .q-num {
+            font-weight: 700;
+            color: var(--text-color);
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            width: 42px;
+            height: 30px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .result-row .user-ans {
+            color: var(--text-color);
+            background: var(--part-header-bg);
+            border: 1px solid var(--border-color);
+            padding: 4px 8px;
+            border-radius: 6px;
+        }
+        
+        .result-row .correct-ans {
+            color: var(--correct-color);
+            font-weight: 600;
+            background: rgba(40, 167, 69, 0.1);
+            border: 1px solid var(--correct-color);
+            padding: 4px 8px;
+            border-radius: 6px;
+        }
+        
+        .status-badge {
+            justify-self: end;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            border: 1px solid transparent;
+        }
+        
+        .status-badge.ok {
+            background: rgba(40, 167, 69, 0.2);
+            color: var(--correct-color);
+            border-color: var(--correct-color);
+        }
+        
+        .status-badge.bad {
+            background: rgba(220, 53, 69, 0.2);
+            color: var(--incorrect-color);
+            border-color: var(--incorrect-color);
+        }
+        
+        .correct-answer-display {
+            font-weight: bold;
+            color: var(--correct-color);
+            margin-left: 10px;
+            font-size: 14px;
+        }
+        
+        /* Page watermark */
+        body::after {
+            content: "@missaimeeielts";
+            position: fixed;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%) rotate(-20deg);
+            font-size: 72px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: var(--text-color);
+            opacity: 0.04;
+            pointer-events: none;
+            z-index: 0;
+            white-space: nowrap;
+            transition: color 0.3s;
+        }
+        
+        /* Dark mode icon specific styles */
+        .dark-mode-btn {
+            position: relative;
+        }
+        
+        .dark-mode-btn .sun-icon,
+        .dark-mode-btn .moon-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            transition: opacity 0.3s, transform 0.3s;
+        }
+        
+        .dark-mode-btn .moon-icon {
+            opacity: 0;
+            transform: translate(-50%, -50%) rotate(90deg);
+        }
+        
+        [data-theme="dark"] .dark-mode-btn .sun-icon {
+            opacity: 0;
+            transform: translate(-50%, -50%) rotate(-90deg);
+        }
+        
+        [data-theme="dark"] .dark-mode-btn .moon-icon {
+            opacity: 1;
+            transform: translate(-50%, -50%) rotate(0deg);
+        }
+        
+        /* Accessibility */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+        
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--panel-bg);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 5px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--input-focus);
+        }
+
+        /* ===== Additions for the multi-part engine ===== */
+        .ielts-wordmark { font: 900 26px/1 Arial, sans-serif; color: #e4002b; letter-spacing: 1px; }
+        [data-theme="dark"] .ielts-wordmark { color: #ff4d6a; }
+        .test-title { font-size: 14px; font-weight: 600; opacity: .75; }
+        .part-pane { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+        .part-pane.hidden-part { display: none; }
+        .reading-passage h5 { text-align: center; font-size: 16px; font-style: italic; font-weight: 400; margin: -8px 0 15px; }
+        .reading-passage .para-label { font-weight: 700; margin-right: 6px; }
+        .question-prompt ul, .summary-text ul { margin: 6px 0 10px 20px; list-style: disc; }
+        .summary-text p { margin-bottom: 10px; line-height: 2; }
+        .summary-text h4 { margin: 14px 0 8px; font-size: 16px; }
+        
+        .gap-table { border-collapse: collapse; width: 100%; margin: 8px 0 14px; }
+        .gap-table td, .gap-table th { border: 1px solid var(--table-border); padding: 8px; vertical-align: top; line-height: 1.9; }
+        .gap-table tr:first-child td { font-weight: 700; background: var(--part-header-bg); }
+        .q-tag { display: inline-block; font-weight: 700; border: 2px solid var(--border-color); border-radius: 3px; padding: 0 6px; margin-left: 4px; background: var(--input-bg); }
+        .q-anchor.active-question .answer-input { border-color: var(--input-focus); border-width: 2px; }
+        .q-anchor.active-question .tf-question-number { border-color: var(--input-focus); }
+        .tf-option input[type="checkbox"] { margin-right: 10px; transform: scale(1.2); accent-color: var(--input-focus); }
+        .tf-option:has(input[type="checkbox"]:checked) { background-color: rgba(74,144,226,.2); border-color: var(--input-focus); }
+        .tf-option .opt-letter { font-weight: 700; margin-right: 8px; }
+        .tf-option.correct-answer-highlight { border: 2px dashed var(--correct-color) !important; }
+        .multi-note { font-size: 13px; opacity: .7; margin: 4px 0 8px; }
+        .match-box { border: 1px solid var(--border-color); border-radius: 6px; padding: 12px 14px; margin-bottom: 18px; }
+        .match-box h4 { margin-bottom: 8px; }
+        .match-box p { margin-bottom: 6px; }
+        .match-select { border: 1px solid var(--input-border); border-radius: 4px; background: var(--input-bg); color: var(--text-color); font-size: 15px; font-weight: 700; height: 30px; min-width: 90px; padding: 0 6px; }
+        .match-select:focus { outline: none; border: 2px solid var(--input-focus); }
+        .match-select.correct { border-color: var(--correct-color); background-color: rgba(40,167,69,.1); }
+        .match-select.incorrect { border-color: var(--incorrect-color); background-color: rgba(220,53,69,.1); }
+        .match-item { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
+        .match-item .tf-question-text { flex: 1 1 260px; padding-top: 0; }
+        .footer-parts { display: flex; flex: 1; overflow-x: auto; align-items: center; height: 100%; }
+        .footer__questionWrapper___1tZ46 { flex-shrink: 0; }
+        .footer__deliverButton___3FM07 { margin-right: 20px; flex-shrink: 0; }
+        .subQuestion.unscored { background-image: repeating-linear-gradient(45deg, transparent 0 4px, rgba(128,128,128,.15) 4px 8px); }
+        .results-actions { display: flex; gap: 10px; justify-content: center; margin-top: 16px; flex-wrap: wrap; }
+        .results-actions button { padding: 10px 18px; border-radius: 8px; font-size: 15px; font-weight: 700; cursor: pointer; border: 1px solid var(--border-color); background: var(--part-header-bg); color: var(--text-color); }
+        .results-actions button.primary { background: #000; color: #fff; border-color: #000; }
+        [data-theme="dark"] .results-actions button.primary { background: #4a90e2; border-color: #4a90e2; }
+        .result-row .correct-ans.nokey { color: var(--text-color); background: var(--part-header-bg); border-color: var(--border-color); font-weight: 400; }
+        .status-badge.na { background: var(--part-header-bg); color: var(--text-color); border-color: var(--border-color); }
+        .results-note { font-size: 12px; opacity: .7; text-align: center; margin-top: 6px; }
+        .confirm-box { text-align: center; }
+        .confirm-box p { margin-bottom: 6px; }
+        @media (max-width: 760px) {
+            .panels-container { flex-direction: column; overflow-y: auto; }
+            .resizer { display: none; }
+            .passage-panel, .questions-panel { flex: none; overflow: visible; padding-bottom: 20px; }
+            .questions-panel { border-left: none; border-top: 1px solid var(--border-color); padding-bottom: 120px; }
+            .main-container { height: auto; min-height: calc(100vh - 60px); }
+            .panels-container { overflow: visible; }
+            .test-title { display: none; }
+            .header { padding: 12px 10px; }
+            .header-left, .header-right { gap: 10px; }
+        }
+        .tip-box { margin: -8px 0 18px; border: 1px solid var(--border-color); border-left: 4px solid #f5b400; border-radius: 6px; padding: 8px 12px; background: var(--part-header-bg); font-size: 14px; }
+        .tip-box summary { cursor: pointer; font-weight: 700; }
+        .tip-box ul { margin: 8px 0 2px 18px; }
+        .tip-box li { margin-bottom: 4px; }
+        .explain-box { margin: 6px 0 14px; padding: 8px 12px; border-left: 4px solid var(--incorrect-color); background: rgba(220,53,69,.07); border-radius: 4px; font-size: 14px; line-height: 1.5; }
+        .mistakes { margin-top: 14px; border-top: 1px solid var(--border-color); padding-top: 12px; }
+        .mistakes h3 { font-size: 16px; margin-bottom: 8px; }
+        .mistake-type { margin-bottom: 10px; font-size: 14px; }
+        .mistake-type ul { margin: 4px 0 0 18px; }
+        .modal-content { overflow-y: auto; }
+        .results-details-container { overflow: visible !important; max-height: none !important; }
+        .gap-table .answer-input { min-width: 110px; width: 130px; }
+        .tg-cta { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 14px; padding: 10px; border-radius: 8px; background: rgba(34,158,217,.1); color: var(--link-color); text-decoration: none; font-size: 14px; }
+        .tg-cta:hover { text-decoration: underline; }
+        .student-name { display: block; margin: 14px auto 0; max-width: 320px; text-align: left; font-size: 14px; font-weight: 700; }
+        .student-name input { display: block; width: 100%; margin-top: 6px; padding: 8px 10px; font-size: 15px; border: 1px solid var(--input-border); border-radius: 6px; background: var(--input-bg); color: var(--text-color); }
+        .student-name input.need { border: 2px solid var(--incorrect-color); }
+        .report-box { margin-top: 14px; text-align: center; }
+        .report-status { font-size: 14px; margin-bottom: 8px; }
+        .report-status.ok { color: var(--correct-color); font-weight: 700; }
+        .report-status.bad { color: var(--incorrect-color); }
+        .tg-send { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 8px; background: #229ed9; color: #fff; font-weight: 700; text-decoration: none; font-size: 15px; }
+        .tg-send:hover { background: #1b8bc0; }
+        /* Phones & small tablets (site responsiveness, 2026-12-15) */
+        @media (max-width: 600px) {
+            .header { padding: 10px 10px; }
+            .header-left { gap: 10px; min-width: 0; }
+            .header-right { gap: 8px; }
+            .ielts-logo { height: 24px; }
+            .ielts-wordmark { font-size: 22px; }
+            .telegram-link { font-size: 0; gap: 0; }
+            .telegram-link svg { width: 24px; height: 24px; }
+            .timer-container { gap: 6px; }
+            .timer-display { min-width: 48px; font-size: 15px; }
+            .timer-controls { gap: 6px; }
+            .nav-arrows { right: 10px; bottom: 90px; opacity: .85; }
+            .nav-arrow { width: 40px; height: 40px; font-size: 18px; }
+            .footer__deliverButton___3FM07 { min-width: 0; padding: 8px 10px; font-size: 14px; gap: 6px; margin-right: 10px; }
+        }
+
+</style>
+</head>
+<body data-theme="light">
+<noscript>Please enable JavaScript to take this test.</noscript>
+<script>
+window.TEST = {"title":"Reading Test 5","module":"academic","minutes":60,"parts":[{"instruction":"Read the text and answer questions 1-13.","passage":[{"t":"h","text":"Better a Broken Bone"},{"t":"sub","text":"The story of the adventure playground"},{"t":"p","text":"In the early 1930s, a Danish landscape architect named Carl Theodor Sørensen noticed something awkward about the playgrounds he had designed. Children used them politely for a while and then wandered off to building sites, where there were planks, bricks and mud. Fixed equipment, he concluded, could be climbed on but never changed. What children wanted was a place where they could make something of their own."},{"t":"p","text":"Sørensen suggested setting aside land for what he called a 'junk playground', filled with old timber, tyres and pieces of metal. The idea had to wait until 1943, when Denmark was under German occupation and a housing association in Emdrup, on the edge of Copenhagen, agreed to try it. From the street there was little to see, because the site was surrounded by a high bank of earth. Inside, children dug caves, lit fires and put up huts with real tools. A former sailor, John Bertelsen, was employed to keep an eye on things, but he saw his job as supplying materials rather than giving instructions."},{"t":"p","text":"The project might have remained a local curiosity if it had not been for an English visitor. Lady Allen of Hurtwood, a garden designer and campaigner for children's welfare, saw Emdrup in 1946 and was astonished by it. British cities at that time were full of bomb sites, and children were already playing among the ruins. She argued that this empty land should be turned into playgrounds of the Danish type, and wrote an article for a popular magazine to win public support."},{"t":"p","text":"Local people were not always easy to persuade. Residents living beside the proposed sites complained about the noise, and many disliked the untidy appearance of the huts. The word 'junk' did not help, and by the 1950s supporters had begun to speak of 'adventure playgrounds' instead. Critics also asked what would happen when somebody was hurt. Lady Allen's reply became famous: it was better, she said, to have a broken bone than a broken spirit."},{"t":"p","text":"For a time the movement flourished. Dozens of adventure playgrounds opened in London and other British cities, and the idea spread to Germany, Switzerland and Japan. From the 1980s, however, many sites in Britain closed. Councils had less money to pay the adults who ran them, and they were increasingly afraid of being taken to court by parents after an accident. In place of huts and bonfires came brightly coloured equipment standing on soft rubber surfaces, much the same from one town to the next."},{"t":"p","text":"Recently the argument has turned again. Ellen Sandseter, a professor in Norway, spent long periods watching and interviewing young children, and identified several kinds of risky play that they seek out for themselves. These include climbing to great heights, moving at high speed, using dangerous tools and exploring alone. Sandseter believes that such experiences serve a purpose. By meeting fear in small amounts, children learn to manage it, and those who are never allowed to do so may be more anxious later."},{"t":"p","text":"Not everyone is convinced that the evidence is complete, since it is hard to follow children for many years and harder still to separate the effect of play from everything else in their lives. Nevertheless, a number of schools and councils have begun to bring back loose materials, and some designers now talk of making playgrounds 'as safe as necessary' rather than 'as safe as possible'. Emdrup itself is still open. Its huts have been rebuilt many times, always by children."}],"groups":[{"type":"gap","from":1,"to":8,"prompt":["Complete the notes below.","Choose **ONE WORD ONLY** from the passage for each answer."],"tips":[],"items":[],"options":[],"lines":["## The first junk playground","- Sørensen saw that children preferred to play on [1] sites","- the Emdrup playground was hidden behind a bank of [2]","- Bertelsen provided children with [3] but did not direct them","## Adventure playgrounds in Britain","- Lady Allen wanted to make use of land damaged by bombs","- people living nearby objected to","- – the [4] of the playgrounds","- – the [5] of the playgrounds","- many sites closed because councils feared going to [6]","- new playgrounds had surfaces made of [7]","## Recent ideas","- Sandseter: risky play teaches children to control their [8]"]},{"type":"tfng","from":9,"to":13,"prompt":["Do the following statements agree with the information given in Reading Passage 1?","**TRUE** if the statement agrees with the information","**FALSE** if the statement contradicts the information","**NOT GIVEN** if there is no information on this"],"tips":[],"items":[{"q":9,"text":"Children at Emdrup were allowed to use real tools.","options":[]},{"q":10,"text":"Lady Allen and Sørensen worked together on a playground in London.","options":[]},{"q":11,"text":"The term 'adventure playground' was used from the time Emdrup opened.","options":[]},{"q":12,"text":"Sandseter's research involved talking to children as well as observing them.","options":[]},{"q":13,"text":"The playground at Emdrup has now closed.","options":[]}],"options":[],"lines":[]}]},{"instruction":"Read the text and answer questions 14-26.","passage":[{"t":"h","text":"The Return of the Tram"},{"t":"sub","text":"Why cities are putting back the rails they once tore up"},{"t":"p","label":"A","text":"The tram began as a simple solution to bad roads. In the early nineteenth century, a horse pulling a carriage through mud tired quickly, but on smooth iron rails the same animal could move a far heavier load. Passengers were carried by rail along the Welsh coast near Swansea from 1807, and by the middle of the century horse trams were running in the streets of New York and Paris. They were cheap enough for ordinary workers, who could for the first time live at some distance from their jobs."},{"t":"p","label":"B","text":"Horses, however, were expensive to feed, fell ill and left the streets filthy. Engineers tried steam and moving cables before electricity provided the answer. Werner von Siemens opened an electric line outside Berlin in 1881, and in 1888 Frank Sprague showed in Richmond, Virginia, that a whole city network could be run in this way, even on steep hills. Within twenty years there were electric trams on every inhabited continent."},{"t":"p","label":"C","text":"Their fall was almost as rapid. After the Second World War, buses needed no rails and could change their routes overnight, while car owners complained that trams blocked the traffic. Many systems had been poorly maintained for years and would have been costly to repair. London ran its last trams in 1952, and Los Angeles, once served by one of the largest networks in the world, followed in 1963. In France only three cities kept any trams at all. A few places, among them Melbourne, resisted the trend, and were regarded as old-fashioned for doing so."},{"t":"p","label":"D","text":"The change of direction came from Nantes, in the west of France. In the 1970s, worried by rising oil prices, the French government invited cities to consider modern tramways, and Nantes was the only one ready to act. Its plan was so unpopular that it was blamed when the mayor lost the election of 1983. By then, however, much of the track had been laid, and his successor found that stopping the work would be more trouble than finishing it. The line opened in 1985 and was soon carrying more passengers than forecast."},{"t":"p","label":"E","text":"Two years later Grenoble went further. Local organisations representing disabled people had campaigned for vehicles that everyone could use, and the city responded with trams whose low floors were level with the platform. Parents with pushchairs and older passengers benefited just as much, and the design was copied widely. In Strasbourg, shopkeepers had feared that a tram would drive away customers who came by car. When the line opened in 1994, cars were removed from the central square, visitors increased, and several of the shopkeepers asked for the network to be extended to their own streets."},{"t":"p","label":"F","text":"More than twenty French cities now have trams, and the idea has spread well beyond France. Supporters point out that steel wheels on steel rails waste little energy, that one tram can replace several buses, and that vehicles often remain in service for thirty years or more. They also claim that rails have a psychological effect. A bus route can disappear next month, but a track in the road tells residents and investors that the service is there to stay, and new homes and offices tend to follow it."},{"t":"p","label":"G","text":"Trams are not a magic solution, though. Construction can close streets for years, and budgets are easily exceeded: Edinburgh's line, which opened in 2014, was years late and cost roughly double the original estimate. Some transport experts argue that fast, frequent buses with their own lanes would offer many of the same advantages for a fraction of the price. Perhaps the clearest lesson of Nantes and Strasbourg is that a tram works best when it is part of a wider plan for the city, and not simply a vehicle placed among the cars."}],"groups":[{"type":"match","from":14,"to":18,"prompt":["Reading Passage 2 has seven paragraphs, **A–G**.","Which paragraph contains the following information?","**NB** You may use any letter more than once."],"tips":[],"items":[{"q":14,"text":"a reference to people who changed their minds about a tram line","options":[]},{"q":15,"text":"an example of a project that went over its budget","options":[]},{"q":16,"text":"a mention of a politician who suffered because of a tram scheme","options":[]},{"q":17,"text":"an explanation of why trams encourage building nearby","options":[]},{"q":18,"text":"a reference to a different form of transport that may be better value","options":[]}],"options":[{"key":"A","text":"Paragraph A"},{"key":"B","text":"Paragraph B"},{"key":"C","text":"Paragraph C"},{"key":"D","text":"Paragraph D"},{"key":"E","text":"Paragraph E"},{"key":"F","text":"Paragraph F"},{"key":"G","text":"Paragraph G"}],"lines":[]},{"type":"multi","from":19,"to":20,"prompt":["Choose **TWO** letters, **A–E**."],"tips":[],"items":[],"options":[{"key":"A","text":"Passengers complained about ticket prices."},{"key":"B","text":"Buses were more flexible."},{"key":"C","text":"Electricity became too expensive."},{"key":"D","text":"Trams caused serious accidents."},{"key":"E","text":"Old networks needed expensive repairs."}],"lines":[],"text":"Which **TWO** reasons for the disappearance of trams are given in the text?"},{"type":"multi","from":21,"to":22,"prompt":["Choose **TWO** letters, **A–E**."],"tips":[],"items":[],"options":[{"key":"A","text":"It was the first line in France with low-floor trams."},{"key":"B","text":"It was finished although the new mayor had not planned it."},{"key":"C","text":"It was paid for entirely by the French government."},{"key":"D","text":"It was built more quickly than expected."},{"key":"E","text":"It attracted more passengers than predicted."}],"lines":[],"text":"Which **TWO** statements are made in the text about the Nantes tram line?"},{"type":"gap","from":23,"to":26,"prompt":["Complete the summary below.","Choose **ONE WORD ONLY** from the passage for each answer."],"tips":[],"items":[],"options":[],"lines":["## The first trams","The earliest trams were pulled by horses. Because the rails were [23] , one animal could pull a much greater weight than on an ordinary road. Low fares meant that [24] no longer had to live close to their jobs.","Using horses had disadvantages, including the cost of feeding them and the dirt they left behind. Engineers experimented with [25] and with cables, but electricity proved to be the best solution. Sprague's network in Richmond demonstrated that electric trams could operate throughout a city, including on its [26] ."]}]},{"instruction":"Read the text and answer questions 27-40.","passage":[{"t":"h","text":"What Makes Work Worth Doing?"},{"t":"p","text":"Ask managers why people work hard, and most will mention money first. Pay clearly matters: nobody would stack shelves or prepare tax returns all day for nothing. Yet for more than half a century, researchers have been finding that the link between reward and effort is less direct than it looks, and that some of the strongest influences on motivation cost an employer almost nothing."},{"t":"p","text":"One of the earliest challenges came from Frederick Herzberg, who in the 1950s asked engineers and accountants in the American city of Pittsburgh to describe times when they had felt especially good or bad about their jobs. The two sets of answers did not mirror each other. Bad memories tended to involve company rules, supervisors and working conditions; good ones involved achievement and recognition. Herzberg concluded that satisfaction and dissatisfaction are not opposite ends of a single line. Removing a source of complaint may make workers less unhappy, but that is not the same as making them enthusiastic."},{"t":"p","text":"In 1971 the psychologist Edward Deci reported a more surprising result. He asked students to solve a wooden puzzle that most people find absorbing. Some were paid for each solution, while others were not. When the experimenter left the room and the students could do as they pleased, those who had been paid were less inclined to go on playing with the puzzle than they had been before money was introduced. The payment, Deci argued, had changed the meaning of the activity: what had been a pleasure now felt like a job. Later studies have shown that the effect depends heavily on circumstances. It is weak or absent when the task was dull to begin with, and unexpected rewards seem to do little harm."},{"t":"p","text":"If money is only part of the story, what else counts? Richard Hackman and Greg Oldham proposed in the 1970s that the answer lies largely in how jobs are designed. In their model, work is motivating when it calls for a variety of skills, when a person can complete a whole piece of work rather than a fragment, when it matters to others, when there is freedom to decide how to do it, and when its results are visible. A job that scores badly on all five, they suggested, will not be rescued by a cheerful poster on the wall."},{"t":"p","text":"Employees do not always wait for somebody to redesign their jobs. Amy Wrzesniewski and Jane Dutton studied cleaners in an American hospital and found that people with the same duties described them in very different ways. Some listed the floors and rooms they had to clean. Others saw themselves as part of the team that healed patients, and quietly added tasks that nobody had requested, such as talking to lonely patients or guiding visitors through the corridors. Wrzesniewski and Dutton called this 'job crafting'. It suggests that meaning is not simply a feature of certain professions but something that people can build for themselves."},{"t":"p","text":"Meaning can also be supplied by a brief meeting. Adam Grant worked with a university call centre whose staff telephoned former students to ask for donations, a repetitive task with frequent refusals. One group of callers spent a few minutes with a student whose scholarship had been paid for by the money raised. A month later, members of this group were spending more than twice as much time on the telephone as before and bringing in far more money, while the results of the other callers had hardly changed. Nothing about their pay or training was different. They had merely seen who benefited from their efforts."},{"t":"p","text":"Teresa Amabile and Steven Kramer approached the question through diaries. They collected almost 12,000 daily entries from 238 people working on creative projects in seven companies, and compared good days with bad ones. The event most often associated with a good day was not praise or a bonus but progress, even a small step forward, in work that the person cared about. When the researchers asked managers to rank the factors that motivate staff, however, progress came at the bottom of the list. Leaders, it seems, may be overlooking the very thing that they are best placed to provide, by removing obstacles and setting clear goals."},{"t":"p","text":"There is an obvious danger in all this. An employer who learns that meaning motivates may be tempted to offer it in place of a decent wage, and it is no accident that some of the most meaningful occupations, such as nursing and caring for the elderly, are among the worst paid. In my view, research of this kind should never be used as an excuse for low salaries. Fair pay is the foundation, and people who are worried about the rent are unlikely to be inspired by anything. But once that foundation is in place, the evidence points in one direction. Organisations that wish to keep good staff would do better to look at the work itself than to invent yet another bonus scheme."}],"groups":[{"type":"match","from":27,"to":31,"prompt":["Look at the following statements and the list of researchers below.","Match each statement with the correct researcher(s), **A–F**.","**NB** You may use any letter more than once."],"tips":[],"items":[{"q":27,"text":"Managers are often unaware of what motivates their staff most.","options":[]},{"q":28,"text":"Some workers choose to do more than their job requires.","options":[]},{"q":29,"text":"Solving the problems staff complain about will not necessarily inspire them.","options":[]},{"q":30,"text":"People may lose interest in an enjoyable activity if they are paid for it.","options":[]},{"q":31,"text":"Having contact with a person who has been helped can improve results at work.","options":[]}],"options":[{"key":"A","text":"Herzberg"},{"key":"B","text":"Deci"},{"key":"C","text":"Hackman and Oldham"},{"key":"D","text":"Wrzesniewski and Dutton"},{"key":"E","text":"Grant"},{"key":"F","text":"Amabile and Kramer"}],"lines":[],"listTitle":"List of Researchers"},{"type":"ynng","from":32,"to":35,"prompt":["Do the following statements agree with the claims of the writer in Reading Passage 3?","**YES** if the statement agrees with the claims of the writer","**NO** if the statement contradicts the claims of the writer","**NOT GIVEN** if it is impossible to say what the writer thinks about this"],"tips":[],"items":[{"q":32,"text":"Payment always reduces people's interest in a task.","options":[]},{"q":33,"text":"Hospital cleaners should receive special training in talking to patients.","options":[]},{"q":34,"text":"Some jobs that are very meaningful are poorly paid.","options":[]},{"q":35,"text":"Research into meaning at work justifies paying staff less.","options":[]}],"options":[],"lines":[]},{"type":"gap","from":36,"to":40,"prompt":["Complete the summary below.","Choose **ONE WORD ONLY** from the passage for each answer."],"tips":[],"items":[],"options":[],"lines":["## Good days at work","Amabile and Kramer studied the [36] kept by 238 people who were involved in creative projects. They found that a good day was usually one on which a person made some [37] in work that was important to them. This had a greater influence than receiving praise or a [38] . The researchers' findings suggest that managers can help by getting rid of [39] and by making sure that staff have clear [40] ."]}]}]};
+window.TEST_KEY = "eyIxIjoiYnVpbGRpbmciLCIyIjoiZWFydGgiLCIzIjoibWF0ZXJpYWxzIiwiNCI6Im5vaXNlIiwiNSI6ImFwcGVhcmFuY2UiLCI2IjoiY291cnQiLCI3IjoicnViYmVyIiwiOCI6ImZlYXIiLCI5IjoiVFJVRSIsIjEwIjoiTk9UIEdJVkVOIiwiMTEiOiJGQUxTRSIsIjEyIjoiVFJVRSIsIjEzIjoiRkFMU0UiLCIxNCI6IkUiLCIxNSI6IkciLCIxNiI6IkQiLCIxNyI6IkYiLCIxOCI6IkciLCIyMyI6InNtb290aCIsIjI0Ijoid29ya2VycyIsIjI1Ijoic3RlYW0iLCIyNiI6ImhpbGxzIiwiMjciOiJGIiwiMjgiOiJEIiwiMjkiOiJBIiwiMzAiOiJCIiwiMzEiOiJFIiwiMzIiOiJOTyIsIjMzIjoiTk9UIEdJVkVOIiwiMzQiOiJZRVMiLCIzNSI6Ik5PIiwiMzYiOiJkaWFyaWVzIiwiMzciOiJwcm9ncmVzcyIsIjM4IjoiYm9udXMiLCIzOSI6Im9ic3RhY2xlcyIsIjQwIjoiZ29hbHMiLCJfZXgiOnsiMSI6ItCQ0LHQt9Cw0YYgMTogXCJ3YW5kZXJlZCBvZmYgdG8gYnVpbGRpbmcgc2l0ZXNcIi4iLCIyIjoi0JDQsdC30LDRhiAyOiBcInN1cnJvdW5kZWQgYnkgYSBoaWdoIGJhbmsgb2YgZWFydGhcIi4iLCIzIjoi0JDQsdC30LDRhiAyOiBcInN1cHBseWluZyBtYXRlcmlhbHMgcmF0aGVyIHRoYW4gZ2l2aW5nIGluc3RydWN0aW9uc1wiLiBQcm92aWRlZCA9IHN1cHBseWluZy4iLCI0Ijoi0JDQsdC30LDRhiA0OiBub2lzZSDQuCBhcHBlYXJhbmNlINC80L7QttC90L4g0L/QuNGB0LDRgtGMINCyINC70Y7QsdC+0Lwg0L/QvtGA0Y/QtNC60LUuIE9iamVjdGVkIHRvID0gY29tcGxhaW5lZCBhYm91dCAvIGRpc2xpa2VkLiIsIjUiOiLQkNCx0LfQsNGGIDQ6IG5vaXNlINC4IGFwcGVhcmFuY2Ug0LzQvtC20L3QviDQv9C40YHQsNGC0Ywg0LIg0LvRjtCx0L7QvCDQv9C+0YDRj9C00LrQtS4iLCI2Ijoi0JDQsdC30LDRhiA1OiBcImFmcmFpZCBvZiBiZWluZyB0YWtlbiB0byBjb3VydCBieSBwYXJlbnRzXCIuIiwiNyI6ItCQ0LHQt9Cw0YYgNTogXCJzb2Z0IHJ1YmJlciBzdXJmYWNlc1wiLiIsIjgiOiLQkNCx0LfQsNGGIDY6IFwiQnkgbWVldGluZyBmZWFyIGluIHNtYWxsIGFtb3VudHMsIGNoaWxkcmVuIGxlYXJuIHRvIG1hbmFnZSBpdFwiLiBDb250cm9sID0gbWFuYWdlLiIsIjkiOiLQkNCx0LfQsNGGIDI6IFwicHV0IHVwIGh1dHMgd2l0aCByZWFsIHRvb2xzXCIuIiwiMTAiOiLQniDRgdC+0LLQvNC10YHRgtC90L7QuSDRgNCw0LHQvtGC0LUg0YEg0KHRkdGA0LXQvdGB0LXQvdC+0Lwg0LIg0YLQtdC60YHRgtC1INC90LjRh9C10LPQviDQvdC10YIuINCh0LrQsNC30LDQvdC+INGC0L7Qu9GM0LrQviwg0YfRgtC+INC+0L3QsCDQstC40LTQtdC70LAg0K3QvNC00YDRg9C/LiIsIjExIjoi0JDQsdC30LDRhiA0OiDQvdCw0LfQstCw0L3QuNC1IFwiYWR2ZW50dXJlIHBsYXlncm91bmRzXCIg0L/QvtGP0LLQuNC70L7RgdGMINC6IDE5NTAt0LwsINCwINCt0LzQtNGA0YPQvyDQvtGC0LrRgNGL0LvRgdGPINCyIDE5NDMuIiwiMTIiOiLQkNCx0LfQsNGGIDY6IFwid2F0Y2hpbmcgYW5kIGludGVydmlld2luZyB5b3VuZyBjaGlsZHJlblwiLiIsIjEzIjoi0JDQsdC30LDRhiA3OiBcIkVtZHJ1cCBpdHNlbGYgaXMgc3RpbGwgb3BlblwiLiIsIjE0Ijoi0JDQsdC30LDRhiBFOiDQstC70LDQtNC10LvRjNGG0Ysg0LzQsNCz0LDQt9C40L3QvtCyINGB0L3QsNGH0LDQu9CwINCx0L7Rj9C70LjRgdGMINGC0YDQsNC80LLQsNGPLCDQsCDQv9C+0YLQvtC8INC/0YDQvtGB0LjQu9C4INC/0YDQvtC00LvQuNGC0Ywg0LvQuNC90LjRji4iLCIxNSI6ItCQ0LHQt9Cw0YYgRzog0K3QtNC40L3QsdGD0YDQsywgXCJjb3N0IHJvdWdobHkgZG91YmxlIHRoZSBvcmlnaW5hbCBlc3RpbWF0ZVwiLiIsIjE2Ijoi0JDQsdC30LDRhiBEOiDQvNGN0YAg0J3QsNC90YLQsCDQv9GA0L7QuNCz0YDQsNC7INCy0YvQsdC+0YDRiywg0Lgg0LIg0Y3RgtC+0Lwg0LLQuNC90LjQu9C4INGC0YDQsNC80LLQsNC5LiIsIjE3Ijoi0JDQsdC30LDRhiBGOiDRgNC10LvRjNGB0Ysg0L/QvtC60LDQt9GL0LLQsNGO0YIsINGH0YLQviDRgtGA0LDQvdGB0L/QvtGA0YIg0LfQtNC10YHRjCDQvdCw0LTQvtC70LPQviwg0L/QvtGN0YLQvtC80YMg0YDRj9C00L7QvCDRgdGC0YDQvtGP0YIg0LbQuNC70YzRkSDQuCDQvtGE0LjRgdGLLiIsIjE4Ijoi0JDQsdC30LDRhiBHOiDQsNCy0YLQvtCx0YPRgdGLINGBINCy0YvQtNC10LvQtdC90L3Ri9C80Lgg0L/QvtC70L7RgdCw0LzQuCDQtNC10YjQtdCy0LvQtSwgXCJmb3IgYSBmcmFjdGlvbiBvZiB0aGUgcHJpY2VcIi4iLCIxOSI6ItCQ0LHQt9Cw0YYgQy4gQjog0LDQstGC0L7QsdGD0YHRiyBcImNvdWxkIGNoYW5nZSB0aGVpciByb3V0ZXMgb3Zlcm5pZ2h0XCIuIEU6INGB0LjRgdGC0LXQvNGLIFwid291bGQgaGF2ZSBiZWVuIGNvc3RseSB0byByZXBhaXJcIi4iLCIyMSI6ItCQ0LHQt9Cw0YYgRC4gQjog0L3QvtCy0L7QvNGDINC80Y3RgNGDINCx0YvQu9C+INC/0YDQvtGJ0LUg0LfQsNC60L7QvdGH0LjRgtGMINGA0LDQsdC+0YLRiywg0YfQtdC8INC+0YHRgtCw0L3QvtCy0LjRgtGMLiBFOiBcIm1vcmUgcGFzc2VuZ2VycyB0aGFuIGZvcmVjYXN0XCIuIEEg4oCUINC70L7QstGD0YjQutCwOiDQvdC40LfQutC40Lkg0L/QvtC7INC/0L7Rj9Cy0LjQu9GB0Y8g0LIg0JPRgNC10L3QvtCx0LvQtS4iLCIyMyI6ItCQ0LHQt9Cw0YYgQTogXCJvbiBzbW9vdGggaXJvbiByYWlsc1wiLiDQn9C10YDQtdC0INC/0YDQvtC/0YPRgdC60L7QvCDQvdGD0LbQtdC9INC/0YDQuNC30L3QsNC6INGA0LXQu9GM0YHQvtCyLCDQutC+0YLQvtGA0YvQuSDQvtCx0YrRj9GB0L3Rj9C10YIsINC/0L7Rh9C10LzRgyDQstC10LfRgtC4INC70LXQs9GH0LUuIiwiMjQiOiLQkNCx0LfQsNGGIEE6IFwiY2hlYXAgZW5vdWdoIGZvciBvcmRpbmFyeSB3b3JrZXJzXCIuIiwiMjUiOiLQkNCx0LfQsNGGIEI6IFwidHJpZWQgc3RlYW0gYW5kIG1vdmluZyBjYWJsZXNcIi4iLCIyNiI6ItCQ0LHQt9Cw0YYgQjogXCJldmVuIG9uIHN0ZWVwIGhpbGxzXCIuIiwiMjciOiLQkNCx0LfQsNGGIDc6INC80LXQvdC10LTQttC10YDRiyDQv9C+0YHRgtCw0LLQuNC70Lgg0L/RgNC+0LPRgNC10YHRgSDQsiDRgdCw0LzRi9C5INC60L7QvdC10YYg0YHQv9C40YHQutCwLiIsIjI4Ijoi0JDQsdC30LDRhiA1OiDRg9Cx0L7RgNGJ0LjQutC4IFwiYWRkZWQgdGFza3MgdGhhdCBub2JvZHkgaGFkIHJlcXVlc3RlZFwiLiIsIjI5Ijoi0JDQsdC30LDRhiAyOiDRg9GB0YLRgNCw0L3QtdC90LjQtSDQv9GA0LjRh9C40L0g0LbQsNC70L7QsSDQtNC10LvQsNC10YIg0LvRjtC00LXQuSDQvNC10L3QtdC1INC90LXQtNC+0LLQvtC70YzQvdGL0LzQuCwg0L3QviDQvdC1INGD0LLQu9C10YfRkdC90L3Ri9C80LguIiwiMzAiOiLQkNCx0LfQsNGGIDM6INGB0YLRg9C00LXQvdGC0YssINC60L7RgtC+0YDRi9C8INC/0LvQsNGC0LjQu9C4LCDQv9C+0YLQvtC8INGA0LXQttC1INC40LPRgNCw0LvQuCDRgSDQs9C+0LvQvtCy0L7Qu9C+0LzQutC+0LkuIiwiMzEiOiLQkNCx0LfQsNGGIDY6INC/0L7RgdC70LUg0LLRgdGC0YDQtdGH0Lgg0YHQviDRgdGC0LjQv9C10L3QtNC40LDRgtC+0Lwg0YHQvtGC0YDRg9C00L3QuNC60Lgg0YHQvtCx0LjRgNCw0LvQuCDQvdCw0LzQvdC+0LPQviDQsdC+0LvRjNGI0LUg0LTQtdC90LXQsy4iLCIzMiI6ItCQ0LHQt9Cw0YYgMzog0Y3RhNGE0LXQutGCIFwiZGVwZW5kcyBoZWF2aWx5IG9uIGNpcmN1bXN0YW5jZXNcIiwg0YHQu9C+0LLQviBhbHdheXMg0LTQtdC70LDQtdGCINGD0YLQstC10YDQttC00LXQvdC40LUg0L3QtdCy0LXRgNC90YvQvC4iLCIzMyI6ItCQ0LHQt9Cw0YYgNTog0YPQsdC+0YDRidC40LrQuCDQs9C+0LLQvtGA0LjQu9C4INGBINC/0LDRhtC40LXQvdGC0LDQvNC4INC/0L4g0YHQstC+0LXQuSDQuNC90LjRhtC40LDRgtC40LLQtS4g0J7QsSDQvtCx0YPRh9C10L3QuNC4INCw0LLRgtC+0YAg0L3QuNGH0LXQs9C+INC90LUg0L/QuNGI0LXRgi4iLCIzNCI6ItCQ0LHQt9Cw0YYgODogXCJzb21lIG9mIHRoZSBtb3N0IG1lYW5pbmdmdWwgb2NjdXBhdGlvbnMgLi4uIGFyZSBhbW9uZyB0aGUgd29yc3QgcGFpZFwiLiIsIjM1Ijoi0JDQsdC30LDRhiA4OiBcInNob3VsZCBuZXZlciBiZSB1c2VkIGFzIGFuIGV4Y3VzZSBmb3IgbG93IHNhbGFyaWVzXCIuIiwiMzYiOiLQkNCx0LfQsNGGIDc6IFwiYXBwcm9hY2hlZCB0aGUgcXVlc3Rpb24gdGhyb3VnaCBkaWFyaWVzXCIuIiwiMzciOiLQkNCx0LfQsNGGIDc6IFwicHJvZ3Jlc3MsIGV2ZW4gYSBzbWFsbCBzdGVwIGZvcndhcmRcIi4iLCIzOCI6ItCQ0LHQt9Cw0YYgNzogXCJub3QgcHJhaXNlIG9yIGEgYm9udXMgYnV0IHByb2dyZXNzXCIuIiwiMzkiOiLQkNCx0LfQsNGGIDc6IFwicmVtb3Zpbmcgb2JzdGFjbGVzXCIuIEdldHRpbmcgcmlkIG9mID0gcmVtb3ZpbmcuIiwiNDAiOiLQkNCx0LfQsNGGIDc6IFwic2V0dGluZyBjbGVhciBnb2Fsc1wiLiJ9LCJfYW55IjpbWzQsNV1dLCJtMTkiOlsiQiIsIkUiXSwibTIxIjpbIkIiLCJFIl19";
+</script>
+<script>
+(function () {
+    'use strict';
+    var T = window.TEST;
+    var KEY = {};
+    try { KEY = JSON.parse(decodeURIComponent(escape(atob(window.TEST_KEY || '')))); } catch (e) { KEY = {}; }
+
+    // ---------- helpers ----------
+    function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    function fmt(s) {
+        return esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/(^|[^*])\*(?!\s)(.+?)\*(?!\*)/g, '$1<em>$2</em>');
+    }
+    function el(html) { var d = document.createElement('div'); d.innerHTML = html.trim(); return d.firstChild; }
+    var $ = function (s, r) { return (r || document).querySelector(s); };
+    var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+    var ICON = {
+        play: '<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 0 24 24" width="24px"><path d="M0 0h24v24H0V0z" fill="none"/><path d="M8 5v14l11-7L8 5z"/></svg>',
+        pause: '<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 0 24 24" width="24px"><path d="M0 0h24v24H0V0z" fill="none"/><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>',
+        reset: '<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 0 24 24" width="24px"><path d="M0 0h24v24H0V0z" fill="none"/><path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/></svg>',
+        check: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z" fill="currentColor"/></svg>',
+        tg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z" fill="currentColor"/></svg>',
+        sun: '<svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+        moon: '<svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+    };
+
+
+    // ---------- strategy tips (default, per question type) ----------
+    var TIPS = {
+        tfng: { s: ['Сначала прочитайте утверждение и выделите ключевые слова: имена, числа, даты, редкие слова.', 'Вопросы идут по порядку текста: ответ на вопрос 3 находится между ответами 2 и 4.', 'TRUE: текст говорит то же самое другими словами. FALSE: текст прямо противоречит. NOT GIVEN: в тексте этого просто нет.'],
+                m: ['Не используйте свои знания о мире: важно только то, что написано в тексте.', 'Слова-ловушки: all, always, only, never, most, some. Одно такое слово меняет ответ.', 'Если не можете найти подтверждение или опровержение за 1–2 минуты, это часто NOT GIVEN.'] },
+        ynng: { s: ['YES / NO / NOT GIVEN проверяет мнение автора, а не факты.', 'Ищите оценочные слова: argue, believe, suggest, unfortunately, surprisingly.', 'Вопросы идут по порядку текста.'],
+                m: ['Не путайте мнение автора с мнением других людей, которых он цитирует.', 'NO означает, что автор думает противоположное, а NOT GIVEN означает, что автор об этом не высказывается.'] },
+        mcq:  { s: ['Прочитайте вопрос (stem) без вариантов и найдите нужное место в тексте.', 'Сравните каждый вариант с текстом и вычеркните неверные.', 'Правильный вариант обычно перефразирует текст, а не повторяет его слово в слово.'],
+                m: ['Вариант, где слова совпадают с текстом дословно, часто ловушка.', 'Вариант может быть правдой по тексту, но не отвечать на заданный вопрос.'] },
+        multi:{ s: ['Нужно выбрать ровно столько вариантов, сколько указано в задании.', 'Порядок букв не важен.', 'Проверьте каждый вариант по тексту, не останавливайтесь на первом подходящем.'],
+                m: ['Варианты с частично верной информацией — главная ловушка.', 'Не выбирайте вариант только потому, что в нём есть слово из текста.'] },
+        match:{ s: ['Для заголовков (headings) читайте первое и последнее предложение абзаца: там обычно главная идея.', 'Начинайте с абзацев, в которых вы уверены, и вычёркивайте использованные варианты.', 'Для matching information ответы НЕ идут по порядку текста, поэтому сначала выделите ключевые слова во всех пунктах.'],
+                m: ['Заголовок должен описывать весь абзац, а не одну деталь.', 'Проверьте инструкцию: можно ли использовать букву больше одного раза (any letter more than once).'] },
+        gap:  { s: ['Проверьте лимит слов: ONE WORD ONLY, NO MORE THAN TWO WORDS, AND/OR A NUMBER.', 'Перед поиском определите, какая часть речи нужна: существительное, глагол, число.', 'Ответы обычно идут по порядку текста. Берите слова из текста без изменений.'],
+                m: ['Самая частая ошибка: превышен лимит слов.', 'Проверяйте орфографию и единственное или множественное число (museum / museums).', 'Предложение с вашим словом должно быть грамматически правильным.'] }
+    };
+    function tipBlock(g) {
+        var d = TIPS[g.type] || {}, s = (g.tips && g.tips.length) ? g.tips : (d.s || []);
+        if (!s.length) return '';
+        return '<details class="tip-box"><summary>Советы по стратегии</summary><ul>' + s.map(function (t) { return '<li>' + fmt(t) + '</li>'; }).join('') + '</ul></details>';
+    }
+
+    // ---------- question registry ----------
+    var Q = {};          // qnum -> {part, type, group}
+    var order = [];      // all question numbers in order
+    var multiGroups = [];
+
+    function reg(n, part, type, group) { Q[n] = { part: part, type: type, group: group }; order.push(n); }
+
+    // ---------- rendering ----------
+    function renderPassage(p) {
+        var h = '';
+        (p.passage || []).forEach(function (b) {
+            if (b.t === 'h') h += '<h4 class="text-center">' + fmt(b.text) + '</h4>';
+            else if (b.t === 'sub') h += '<h5>' + fmt(b.text) + '</h5>';
+            else h += '<p>' + (b.label ? '<span class="para-label">' + esc(b.label) + '</span>' : '') + fmt(b.text) + '</p>';
+        });
+        return h;
+    }
+
+    function promptHtml(g) {
+        if (!g.prompt || !g.prompt.length) return '';
+        return '<div class="question-prompt">' + g.prompt.map(function (l) { return '<p>' + fmt(l) + '</p>'; }).join('') + '</div>';
+    }
+
+    function gapLine(text, partIdx, g) {
+        return fmt(text).replace(/\[(\d+)\]/g, function (_, n) {
+            n = +n; reg(n, partIdx, 'gap', g);
+            return '<span class="q-anchor" data-q="' + n + '"><strong>' + n + '</strong> <input type="text" class="answer-input" id="q' + n + '" data-q="' + n + '" autocomplete="off" spellcheck="false" placeholder="' + n + '"></span>';
+        });
+    }
+
+    function renderGroup(g, partIdx) {
+        var h = '<div class="question" data-q-start="' + g.from + '" data-q-end="' + g.to + '">';
+        h += '<div class="question-prompt"><p><strong>Questions ' + g.from + (g.to !== g.from ? '-' + g.to : '') + '</strong></p>' +
+            (g.prompt || []).map(function (l) { return '<p>' + fmt(l) + '</p>'; }).join('') + '</div>' + tipBlock(g);
+
+        if (g.type === 'tfng' || g.type === 'ynng') {
+            var opts = g.type === 'tfng' ? ['TRUE', 'FALSE', 'NOT GIVEN'] : ['YES', 'NO', 'NOT GIVEN'];
+            g.items.forEach(function (it) {
+                reg(it.q, partIdx, 'radio', g);
+                h += '<div class="tf-question q-anchor" data-q="' + it.q + '"><div class="tf-question-line"><span class="tf-question-number">' + it.q + '</span><span class="tf-question-text">' + fmt(it.text) + '</span></div><div class="tf-options">' +
+                    opts.map(function (o) { return '<label class="tf-option"><input type="radio" name="q' + it.q + '" value="' + o + '"> ' + o + '</label>'; }).join('') + '</div></div>';
+            });
+        } else if (g.type === 'mcq') {
+            g.items.forEach(function (it) {
+                reg(it.q, partIdx, 'radio', g);
+                h += '<div class="tf-question q-anchor" data-q="' + it.q + '"><div class="tf-question-line"><span class="tf-question-number">' + it.q + '</span><span class="tf-question-text">' + fmt(it.text) + '</span></div><div class="tf-options">' +
+                    it.options.map(function (o) { return '<label class="tf-option"><input type="radio" name="q' + it.q + '" value="' + esc(o.key) + '"><span class="opt-letter">' + esc(o.key) + '</span><span>' + fmt(o.text) + '</span></label>'; }).join('') + '</div></div>';
+            });
+        } else if (g.type === 'multi') {
+            var qs = []; for (var i = g.from; i <= g.to; i++) { qs.push(i); reg(i, partIdx, 'multi', g); }
+            g.qs = qs; multiGroups.push(g);
+            h += '<div class="tf-question q-anchor multi-block" data-q="' + g.from + '" data-qs="' + qs.join(',') + '"><div class="tf-question-line"><span class="tf-question-number">' + g.from + '–' + g.to + '</span><span class="tf-question-text">' + fmt(g.text || '') + '</span></div>' +
+                '<div class="multi-note">Select ' + qs.length + ' answers.</div><div class="tf-options">' +
+                g.options.map(function (o) { return '<label class="tf-option"><input type="checkbox" name="m' + g.from + '" value="' + esc(o.key) + '"><span class="opt-letter">' + esc(o.key) + '</span><span>' + fmt(o.text) + '</span></label>'; }).join('') + '</div></div>';
+        } else if (g.type === 'match') {
+            if (g.options && g.options.length) {
+                h += '<div class="match-box">' + (g.listTitle ? '<h4>' + fmt(g.listTitle) + '</h4>' : '') +
+                    g.options.map(function (o) { return '<p><strong>' + esc(o.key) + '</strong>&nbsp;&nbsp;' + fmt(o.text) + '</p>'; }).join('') + '</div>';
+            }
+            g.items.forEach(function (it) {
+                reg(it.q, partIdx, 'select', g);
+                h += '<div class="match-item q-anchor" data-q="' + it.q + '"><span class="tf-question-number">' + it.q + '</span><span class="tf-question-text">' + fmt(it.text) + '</span>' +
+                    '<select class="match-select" id="q' + it.q + '" data-q="' + it.q + '"><option value=""></option>' +
+                    g.options.map(function (o) { return '<option value="' + esc(o.key) + '">' + esc(o.key) + '</option>'; }).join('') + '</select></div>';
+            });
+        } else if (g.type === 'gap') {
+            h += '<div class="summary-text">';
+            var tbl = null;
+            g.lines.forEach(function (ln) {
+                if (/^\|/.test(ln)) {
+                    var cells = ln.replace(/^\||\|$/g, '').split('|');
+                    if (!tbl) tbl = '<table class="gap-table">';
+                    tbl += '<tr>' + cells.map(function (c) { return '<td>' + gapLine(c.trim(), partIdx, g) + '</td>'; }).join('') + '</tr>';
+                    return;
+                }
+                if (tbl) { h += tbl + '</table>'; tbl = null; }
+                if (/^## /.test(ln)) h += '<h4>' + gapLine(ln.slice(3), partIdx, g) + '</h4>';
+                else if (/^- /.test(ln)) h += '<p>•&nbsp;' + gapLine(ln.slice(2), partIdx, g) + '</p>';
+                else h += '<p>' + gapLine(ln, partIdx, g) + '</p>';
+            });
+            if (tbl) h += tbl + '</table>';
+            h += '</div>';
+        }
+        return h + '</div>';
+    }
+
+    function build() {
+        document.title = T.title || 'IELTS Reading Practice';
+        var parts = T.parts || [];
+        var body = document.body;
+        body.setAttribute('data-theme', 'light');
+
+        var header = '<div class="header"><div class="header-left"><img src="https://d2snzxottmona5.cloudfront.net/releases/3.46.0/images/logo/ielts.svg" alt="IELTS" class="ielts-logo" onerror="this.outerHTML=\'<span class=&quot;ielts-wordmark&quot;>IELTS</span>\'">' +
+            '<a href="https://t.me/missaimeeielts" target="_blank" class="telegram-link">' + ICON.tg + '@missaimeeielts</a>' +
+            '</div>' +
+            '<div class="header-right"><div class="timer-container"><span class="timer-display">60:00</span><div class="timer-controls">' +
+            '<button id="timer-toggle-btn" title="Pause/Resume Timer">' + ICON.pause + '</button><button id="timer-reset-btn" title="Reset Timer">' + ICON.reset + '</button></div>' +
+            '<button class="dark-mode-btn" id="dark-mode-toggle" title="Toggle Dark Mode">' + ICON.sun + ICON.moon + '</button></div></div></div>';
+
+        var panes = '';
+        parts.forEach(function (p, i) {
+            var qh = (p.groups || []).map(function (g) { return renderGroup(g, i); }).join('');
+            panes += '<div class="part-pane' + (i ? ' hidden-part' : '') + '" data-part="' + i + '">' +
+                '<div class="part-header"><p><strong>Part ' + (i + 1) + '</strong></p><p>' + fmt(p.instruction || '') + '</p></div>' +
+                '<div class="panels-container"><div class="passage-panel"><div class="reading-passage">' + renderPassage(p) + '</div></div>' +
+                '<div class="resizer"></div><div class="questions-panel"><div class="question-set"><div class="questions-container">' + qh + '</div></div></div></div></div>';
+        });
+
+        var footer = '<nav class="nav-row perScorableItem" aria-label="Questions"><div class="footer-parts">';
+        parts.forEach(function (p, i) {
+            var nums = order.filter(function (n) { return Q[n].part === i; });
+            footer += '<div class="footer__questionWrapper___1tZ46' + (i ? '' : ' selected') + '" data-part="' + i + '"><button class="footer__questionNo___3WNct" data-goto-part="' + i + '"><span><span class="section-prefix">Part </span><span class="sectionNr">' + (i + 1) + '</span> <span class="attemptedCount" data-count-part="' + i + '">0 of ' + nums.length + '</span></span></button>' +
+                '<div class="footer__subquestionWrapper___9GgoP">' + nums.map(function (n) { return '<button class="subQuestion scorable-item" data-nav="' + n + '"><span class="sr-only">Question ' + n + '</span><span aria-hidden="true">' + n + '</span></button>'; }).join('') + '</div></div>';
+        });
+        footer += '</div><button id="deliver-button" class="footer__deliverButton___3FM07">' + ICON.check + '<span>Submit Answers</span></button></nav>';
+
+        var arrows = '<div class="nav-arrows"><button class="nav-arrow prev" id="prevBtn" aria-label="Previous question"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
+            '<button class="nav-arrow next" id="nextBtn" aria-label="Next question"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>';
+
+        var menu = '<div id="contextMenu" class="context-menu"><div class="context-menu-item" data-act="hl">Highlight</div><div class="context-menu-item" data-act="clear">Clear</div><div class="context-menu-item" data-act="clearall">Clear all</div></div>';
+
+        var modal = '<div id="results-modal" class="modal-overlay hidden"><div class="modal-content"><button class="modal-close-btn" data-close>&times;</button><div id="modal-body"></div></div></div>';
+
+        body.innerHTML = header + '<div class="main-container" id="main-container">' + panes + '</div>' + arrows + footer + menu + modal;
+    }
+
+    // ---------- state / navigation ----------
+    var current = null, currentPart = 0, submitted = false;
+
+    function showPart(i) {
+        currentPart = i;
+        $$('.part-pane').forEach(function (p) { p.classList.toggle('hidden-part', +p.dataset.part !== i); });
+        $$('.footer__questionWrapper___1tZ46').forEach(function (w) { w.classList.toggle('selected', +w.dataset.part === i); });
+    }
+
+    function anchorOf(n) {
+        var a = $('.q-anchor[data-q="' + n + '"]');
+        if (!a) a = $$('.multi-block').filter(function (b) { return b.dataset.qs.split(',').indexOf(String(n)) >= 0; })[0];
+        return a;
+    }
+
+    function goTo(n, noFocus) {
+        if (!Q[n]) return;
+        if (Q[n].part !== currentPart) showPart(Q[n].part);
+        current = n;
+        $$('.active-question').forEach(function (e) { e.classList.remove('active-question'); });
+        $$('.subQuestion.active').forEach(function (e) { e.classList.remove('active'); });
+        var a = anchorOf(n);
+        if (a) {
+            a.classList.add('active-question');
+            var r = a.getBoundingClientRect(), panel = a.closest('.questions-panel');
+            if (panel) { var pr = panel.getBoundingClientRect(); if (r.top < pr.top || r.bottom > pr.bottom) a.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+            if (!noFocus) { var inp = a.querySelector('input[type=text], select'); if (inp && document.activeElement !== inp) inp.focus({ preventScroll: true }); }
+        }
+        var b = $('.subQuestion[data-nav="' + n + '"]'); if (b) b.classList.add('active');
+    }
+
+    function step(d) {
+        var i = order.indexOf(current); if (i < 0) i = 0;
+        var j = Math.min(order.length - 1, Math.max(0, i + d));
+        goTo(order[j]);
+    }
+
+    // ---------- answers ----------
+    function userAnswer(n) {
+        var q = Q[n];
+        if (q.type === 'gap' || q.type === 'select') { var e = document.getElementById('q' + n); return e ? e.value.trim() : ''; }
+        if (q.type === 'radio') { var c = $('input[name="q' + n + '"]:checked'); return c ? c.value : ''; }
+        if (q.type === 'multi') return $$('input[name="m' + q.group.from + '"]:checked').map(function (c) { return c.value; });
+        return '';
+    }
+    function isAnswered(n) {
+        var q = Q[n], a = userAnswer(n);
+        if (q.type === 'multi') { var idx = q.group.qs.indexOf(n); return a.length > idx; }
+        return !!a;
+    }
+
+    function updateIndicators() {
+        order.forEach(function (n) { var b = $('.subQuestion[data-nav="' + n + '"]'); if (b && !submitted) b.classList.toggle('answered', isAnswered(n)); });
+        (T.parts || []).forEach(function (p, i) {
+            var nums = order.filter(function (n) { return Q[n].part === i; });
+            var c = $('[data-count-part="' + i + '"]'); if (c) c.textContent = nums.filter(isAnswered).length + ' of ' + nums.length;
+        });
+    }
+
+    function norm(s) { return String(s || '').toLowerCase().replace(/[’‘`]/g, "'").replace(/[^a-z0-9'\s-]/g, ' ').replace(/-/g, ' ').replace(/\s+/g, ' ').trim(); }
+    function variants(ans) {
+        var out = [];
+        String(ans).split('/').forEach(function (a) {
+            a = a.trim(); if (!a) return;
+            if (/\(.+?\)/.test(a)) { out.push(a.replace(/\((.+?)\)/g, '$1')); out.push(a.replace(/\(.+?\)/g, '')); } else out.push(a);
+        });
+        return out.map(norm);
+    }
+
+    // ---------- grading ----------
+    // Gaps marked "~ 4, 5" accept their answers in any order: each key is given to the
+    // question where the student wrote it, and the unused keys go to the remaining questions.
+    function eitherOrderKeys() {
+        var K = {};
+        Object.keys(KEY).forEach(function (n) { K[n] = KEY[n]; });
+        (KEY._any || []).forEach(function (nums) {
+            var left = nums.map(function (n) { return KEY[n]; }), open = [];
+            nums.forEach(function (n) {
+                var u = norm(userAnswer(n)), hit = -1;
+                left.forEach(function (k, i) { if (hit < 0 && u && variants(k).indexOf(u) >= 0) hit = i; });
+                if (hit >= 0) K[n] = left.splice(hit, 1)[0]; else open.push(n);
+            });
+            open.forEach(function (n) { K[n] = left.shift(); });
+        });
+        return K;
+    }
+    function grade() {
+        var rows = [], score = 0, scored = 0;
+        multiGroups.forEach(function (g) {
+            var key = KEY['m' + g.from]; if (!key) return;
+            var user = userAnswer(g.from), hits = user.filter(function (u) { return key.indexOf(u) >= 0; }).length;
+            g._hits = hits; g._key = key;
+        });
+        var K = eitherOrderKeys();
+        order.forEach(function (n) {
+            var q = Q[n], ua = userAnswer(n), ok = null, keyText = '', shown = '';
+            if (q.type === 'multi') {
+                var g = q.group, idx = g.qs.indexOf(n);
+                shown = idx === 0 ? (ua.join(', ') || '') : '';
+                if (g._key) { ok = idx < g._hits; keyText = idx === 0 ? g._key.join(', ') : '(see ' + g.from + ')'; if (idx > 0) shown = '(see ' + g.from + ')'; }
+            } else {
+                shown = ua;
+                var k = K[n];
+                if (k != null && k !== '') {
+                    keyText = k;
+                    if (q.type === 'gap') ok = ua !== '' && variants(k).indexOf(norm(ua)) >= 0;
+                    else ok = String(ua).toUpperCase() === String(k).toUpperCase();
+                }
+            }
+            if (ok !== null) { scored++; if (ok) score++; }
+            rows.push({ n: n, user: shown, key: keyText, ok: ok });
+        });
+        return { rows: rows, score: score, scored: scored };
+    }
+
+    function band(score, total) {
+        if (total !== 40) return null;
+        var ac = [[39, '9.0'], [37, '8.5'], [35, '8.0'], [33, '7.5'], [30, '7.0'], [27, '6.5'], [23, '6.0'], [19, '5.5'], [15, '5.0'], [13, '4.5'], [10, '4.0'], [8, '3.5'], [6, '3.0'], [4, '2.5'], [0, '< 2.5']];
+        var gt = [[40, '9.0'], [39, '8.5'], [37, '8.0'], [36, '7.5'], [34, '7.0'], [32, '6.5'], [30, '6.0'], [27, '5.5'], [23, '5.0'], [19, '4.5'], [15, '4.0'], [12, '3.5'], [9, '3.0'], [6, '2.5'], [0, '< 2.5']];
+        var t = (T.module === 'general') ? gt : ac;
+        for (var i = 0; i < t.length; i++) if (score >= t[i][0]) return t[i][1];
+    }
+
+    function openModal(html) { $('#modal-body').innerHTML = html; $('#results-modal').classList.remove('hidden'); }
+    function closeModal() { $('#results-modal').classList.add('hidden'); }
+
+    function askSubmit() {
+        if (submitted) { showResults(); return; }
+        var left = order.filter(function (n) { return !isAnswered(n); }).length;
+        openModal('<h2>Submit answers?</h2><div class="confirm-box"><p>' + (left ? 'You have <strong>' + left + '</strong> unanswered question' + (left > 1 ? 's' : '') + '.' : 'All questions are answered.') + '</p><p>After submitting you will not be able to change your answers.</p>' +
+            '<label class="student-name">Your name / Ваше имя<input type="text" id="student-name" autocomplete="name" placeholder="Name Surname" value="' + esc(getName()) + '"></label></div>' +
+            '<div class="results-actions"><button data-close>Back to test</button><button class="primary" data-act="submit">Submit Answers</button></div>');
+    }
+
+    var lastResult = null;
+    function getName() { try { return localStorage.getItem('ielts_student_name') || ''; } catch (e) { return ''; } }
+    function setName(v) { try { localStorage.setItem('ielts_student_name', v); } catch (e) {} }
+    function submit() {
+        var ni = document.getElementById('student-name');
+        if (ni && !ni.value.trim()) { ni.classList.add('need'); ni.focus(); return; }
+        if (ni) setName(ni.value.trim());
+        submitted = true;
+        clearInterval(timer); running = false;
+        $$('input, select', $('#main-container')).forEach(function (i) { i.disabled = true; });
+        var r = grade(); lastResult = r;
+        r.rows.forEach(function (row) {
+            var q = Q[row.n], b = $('.subQuestion[data-nav="' + row.n + '"]');
+            if (b) { b.classList.remove('answered', 'active'); if (row.ok === null) b.classList.add('unscored'); else b.classList.add(row.ok ? 'correct' : 'incorrect'); }
+            if (row.ok === null) return;
+            if (q.type === 'gap' || q.type === 'select') {
+                var inp = document.getElementById('q' + row.n);
+                inp.classList.add(row.ok ? 'correct' : 'incorrect');
+                if (!row.ok) inp.insertAdjacentHTML('afterend', '<span class="correct-answer-display">➜ ' + esc(String(row.key).split('/')[0].replace(/[()]/g, '').trim()) + '</span>');
+            } else if (q.type === 'radio') {
+                $$('input[name="q' + row.n + '"]').forEach(function (i) {
+                    var lab = i.closest('.tf-option');
+                    if (i.checked) lab.classList.add(row.ok ? 'correct' : 'incorrect');
+                    else if (!row.ok && i.value.toUpperCase() === String(row.key).toUpperCase()) lab.classList.add('correct-answer-highlight');
+                });
+            }
+        });
+        multiGroups.forEach(function (g) {
+            if (!g._key) return;
+            $$('input[name="m' + g.from + '"]').forEach(function (i) {
+                var lab = i.closest('.tf-option'), inKey = g._key.indexOf(i.value) >= 0;
+                if (i.checked) lab.classList.add(inKey ? 'correct' : 'incorrect');
+                else if (inKey) lab.classList.add('correct-answer-highlight');
+            });
+        });
+        // explanations for wrong answers
+        var EX = KEY._ex || {};
+        r.rows.forEach(function (row) {
+            if (row.ok !== false || !EX[row.n]) return;
+            var a = anchorOf(row.n); if (!a) return;
+            var host = Q[row.n].type === 'gap' ? a.closest('p, td, h4') || a : a;
+            host.insertAdjacentHTML('afterend', '<div class="explain-box"><strong>' + row.n + ':</strong> ' + fmt(EX[row.n]) + '</div>');
+        });
+        var btn = $('#deliver-button'); btn.innerHTML = ICON.check + '<span>My Result</span>';
+        btn.style.backgroundColor = '#4CAF50'; btn.style.color = '#fff'; btn.style.borderColor = '#4CAF50';
+        r.spent = total - left; r.name = getName(); r.when = new Date();
+        Report.send(r); showResults();
+    }
+
+    function showResults() {
+        var r = lastResult, wrong = r.scored - r.score, unscored = r.rows.length - r.scored;
+        var bd = band(r.score, r.scored);
+        var h = '<h2>Results</h2><div class="results-summary"><p>Score:<span>' + r.score + ' / ' + r.scored + '</span></p><p>Correct:<span style="color:var(--correct-color)">' + r.score + '</span></p><p>Incorrect:<span style="color:var(--incorrect-color)">' + wrong + '</span></p>' +
+            (bd ? '<p>IELTS Band:<span>' + bd + '</span></p>' : '<p>Result:<span>' + (r.scored ? Math.round(100 * r.score / r.scored) : 0) + '%</span></p>') + '</div>' +
+            (unscored ? '<p class="results-note">' + unscored + ' question(s) have no answer key and were not scored.</p>' : '') +
+            '<div class="results-details-container">' + r.rows.map(function (row) {
+                var st = row.ok === null ? '<span class="status-badge na">No key</span>' : '<span class="status-badge ' + (row.ok ? 'ok' : 'bad') + '">' + (row.ok ? 'Correct' : 'Incorrect') + '</span>';
+                return '<div class="result-row ' + (row.ok === null ? '' : row.ok ? 'correct' : 'incorrect') + '"><span class="q-num">' + row.n + '</span><span class="user-ans">' + (esc(row.user) || 'Not answered') + '</span><span class="correct-ans' + (row.ok === null ? ' nokey' : '') + '">' + (esc(row.key) || '—') + '</span>' + st + '</div>';
+            }).join('') + '</div>' +
+            mistakesHtml(r) +
+            '<div class="results-actions"><button data-close>Review answers</button><button class="primary" data-act="retry">Try Again</button></div>' +
+            Report.html() +
+            '<a class="tg-cta" href="https://t.me/missaimeeielts" target="_blank" rel="noopener">' + ICON.tg + '<span>Больше тестов и разборов в Telegram: <strong>@missaimeeielts</strong></span></a>';
+        openModal(h);
+    }
+
+    var TYPE_NAME = { tfng: 'TRUE / FALSE / NOT GIVEN', ynng: 'YES / NO / NOT GIVEN', mcq: 'Multiple choice', multi: 'Multiple choice (several answers)', match: 'Matching', gap: 'Completion / short answer' };
+    function mistakesHtml(r) {
+        var by = {};
+        r.rows.forEach(function (row) {
+            if (row.ok !== false) return;
+            var g = Q[row.n].group, t = g.type;
+            by[t] = by[t] || { n: 0, qs: [], g: g }; by[t].n++; by[t].qs.push(row.n);
+        });
+        var keys = Object.keys(by); if (!keys.length) return '<div class="mistakes"><h3>Разбор ошибок</h3><p>Ошибок нет. Отличная работа!</p></div>';
+        keys.sort(function (a, b) { return by[b].n - by[a].n; });
+        return '<div class="mistakes"><h3>Разбор ошибок</h3>' + keys.map(function (t) {
+            var m = (TIPS[t] || {}).m || [];
+            return '<div class="mistake-type"><p><strong>' + TYPE_NAME[t] + '</strong>: ' + by[t].n + ' mistake' + (by[t].n > 1 ? 's' : '') + ' (Q ' + by[t].qs.join(', ') + ')</p>' +
+                (m.length ? '<ul>' + m.map(function (x) { return '<li>' + fmt(x) + '</li>'; }).join('') + '</ul>' : '') + '</div>';
+        }).join('') + '<p class="results-note">Нажмите «Review answers», чтобы увидеть пояснения рядом с вопросами.</p></div>';
+    }
+
+    function retry() {
+        submitted = false; lastResult = null; Report.reset();
+        $$('input, select', $('#main-container')).forEach(function (i) { i.disabled = false; if (i.type === 'radio' || i.type === 'checkbox') i.checked = false; else i.value = ''; i.classList.remove('correct', 'incorrect'); });
+        $$('.correct-answer-display, .explain-box').forEach(function (e) { e.remove(); });
+        $$('.tf-option').forEach(function (e) { e.classList.remove('correct', 'incorrect', 'correct-answer-highlight'); });
+        $$('.subQuestion').forEach(function (e) { e.classList.remove('correct', 'incorrect', 'unscored', 'answered'); });
+        $$('.highlight').forEach(unwrap);
+        var btn = $('#deliver-button'); btn.innerHTML = ICON.check + '<span>Submit Answers</span>'; btn.removeAttribute('style');
+        closeModal(); resetTimer(); startTimer(); updateIndicators(); goTo(order[0]);
+        $$('.passage-panel, .questions-panel').forEach(function (p) { p.scrollTop = 0; });
+    }
+
+    // ---------- report to teacher (Telegram) ----------
+    var Report = (function () {
+        var REPORT_CFG = { bot: '9045710382:AAGHmrISm9X_NftzCM21Flkc0keiKxhGq0w', chat: '1684005115' }; // teacher's Telegram bot: { bot: '<token>', chat: '<chat id>' }
+        var C = T.report || REPORT_CFG, state = 'idle', text = '';
+        var user = C.username || 'missaimeeielts';
+        function pad(n) { return (n < 10 ? '0' : '') + n; }
+        function build(r) {
+            var d = r.when || new Date(), bd = band(r.score, r.scored);
+            var L = ['📝 ' + (T.title || 'IELTS test'), '👤 ' + (r.name || '—'),
+                '📅 ' + pad(d.getDate()) + '.' + pad(d.getMonth() + 1) + '.' + d.getFullYear() + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()),
+                '✅ Score: ' + r.score + ' / ' + r.scored + (bd ? '   Band: ' + bd : ''),
+                '⏱ Time: ' + Math.floor((r.spent || 0) / 60) + ' min ' + pad((r.spent || 0) % 60) + ' s', ''];
+            (T.parts || []).forEach(function (p, i) {
+                var rows = r.rows.filter(function (x) { return Q[x.n].part === i && x.ok !== null; });
+                if (rows.length) L.push('Part ' + (i + 1) + ': ' + rows.filter(function (x) { return x.ok; }).length + ' / ' + rows.length);
+            });
+            var bad = r.rows.filter(function (x) { return x.ok === false; });
+            if (bad.length) {
+                var by = {};
+                bad.forEach(function (x) { var t = Q[x.n].group.type; by[t] = (by[t] || 0) + 1; });
+                L.push('', '📊 Mistakes by type: ' + Object.keys(by).map(function (t) { return TYPE_NAME[t] + ' ' + by[t]; }).join(', '));
+                var real = bad.filter(function (x) { return !/^\(see/.test(String(x.key)); });
+                var blank = real.filter(function (x) { return !String(x.user || '').trim(); }).map(function (x) { return x.n; });
+                var wrong = real.filter(function (x) { return String(x.user || '').trim(); });
+                if (wrong.length) { L.push('', '❌ Wrong answers (student → correct):'); wrong.forEach(function (x) { L.push(x.n + ': «' + String(x.user).trim() + '» → ' + String(x.key).split('/')[0].trim()); }); }
+                if (blank.length) L.push('', '⬜ Not answered: ' + blank.join(', '));
+            } else L.push('', '🎉 No mistakes');
+            return L.join('\n');
+        }
+        function shareUrl() { var t = text.length > 1800 ? text.slice(0, 1800) + '\n…' : text; return 'https://t.me/' + user + '?text=' + encodeURIComponent(t); }
+        function paint() {
+            var e = document.getElementById('report-box'); if (!e) return;
+            var btn = '<a class="tg-send" href="' + esc(shareUrl()) + '" target="_blank" rel="noopener">' + ICON.tg + '<span>Отправить результат учителю</span></a>';
+            if (state === 'sending') e.innerHTML = '<p class="report-status">Отправляю отчёт учителю…</p>';
+            else if (state === 'sent') e.innerHTML = '<p class="report-status ok">✓ Отчёт отправлен учителю в Telegram</p>';
+            else if (state === 'failed') e.innerHTML = '<p class="report-status bad">Не удалось отправить автоматически. Нажмите кнопку и отправьте сообщение:</p>' + btn;
+            else e.innerHTML = btn;
+        }
+        function send(r) {
+            text = build(r);
+            if (C.bot && C.chat) {
+                state = 'sending'; paint();
+                var body = new URLSearchParams(); body.append('chat_id', C.chat); body.append('text', text);
+                fetch('https://api.telegram.org/bot' + C.bot + '/sendMessage', { method: 'POST', body: body })
+                    .then(function (res) { return res.json(); })
+                    .then(function (j) { state = j && j.ok ? 'sent' : 'failed'; paint(); })
+                    .catch(function () { state = 'failed'; paint(); });
+            } else if (C.relay) {
+                state = 'sending'; paint();
+                fetch(C.relay, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ text: text }) })
+                    .then(function () { state = 'sent'; paint(); }).catch(function () { state = 'failed'; paint(); });
+            } else { state = 'manual'; }
+        }
+        function html() { setTimeout(paint, 0); return '<div id="report-box" class="report-box"></div>'; }
+        function reset() { state = 'idle'; text = ''; }
+        return { send: send, html: html, reset: reset };
+    })();
+
+    // ---------- timer ----------
+    var total = (T.minutes || 60) * 60, left = total, timer = null, running = false;
+    function paint() { var m = Math.floor(left / 60), s = left % 60; $('.timer-display').textContent = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s; }
+    function startTimer() {
+        if (running || submitted) return; running = true; $('#timer-toggle-btn').innerHTML = ICON.pause;
+        timer = setInterval(function () { if (left > 0) { left--; paint(); } if (left === 0) { clearInterval(timer); running = false; if (!submitted) submit(); } }, 1000);
+    }
+    function pauseTimer() { clearInterval(timer); running = false; $('#timer-toggle-btn').innerHTML = ICON.play; }
+    function resetTimer() { pauseTimer(); left = total; paint(); }
+
+    // ---------- highlighting ----------
+    var savedRange = null, menuTarget = null;
+    function unwrap(span) { var p = span.parentNode; while (span.firstChild) p.insertBefore(span.firstChild, span); p.removeChild(span); p.normalize(); }
+    function highlight() {
+        if (!savedRange) return;
+        var r = savedRange;
+        // split into text-node pieces so selections across tags work
+        var walker = document.createTreeWalker(r.commonAncestorContainer.nodeType === 1 ? r.commonAncestorContainer : r.commonAncestorContainer.parentNode, NodeFilter.SHOW_TEXT);
+        var nodes = [], nd;
+        while ((nd = walker.nextNode())) if (r.intersectsNode(nd)) nodes.push(nd);
+        nodes.forEach(function (t) {
+            var s = t === r.startContainer ? r.startOffset : 0, e = t === r.endContainer ? r.endOffset : t.length;
+            if (e <= s || !t.nodeValue.slice(s, e).trim() && nodes.length > 1) return;
+            if (t.parentNode.closest && t.parentNode.closest('.highlight')) return;
+            var mid = t.splitText(s); mid.splitText(e - s);
+            var sp = document.createElement('span'); sp.className = 'highlight'; mid.parentNode.insertBefore(sp, mid); sp.appendChild(mid);
+        });
+        window.getSelection().removeAllRanges(); savedRange = null;
+    }
+    function hideMenu() { $('#contextMenu').style.display = 'none'; }
+    function showMenu(x, y) { var m = $('#contextMenu'); m.style.display = 'block'; m.style.left = Math.min(x, window.innerWidth - 160) + window.scrollX + 'px'; m.style.top = y + window.scrollY + 'px'; }
+
+    // ---------- wiring ----------
+    function wire() {
+        $('#dark-mode-toggle').addEventListener('click', function () { var b = document.body; b.setAttribute('data-theme', b.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'); });
+        $('#timer-toggle-btn').addEventListener('click', function () { running ? pauseTimer() : startTimer(); });
+        $('#timer-reset-btn').addEventListener('click', function () { if (!submitted) { resetTimer(); startTimer(); } });
+        $('#prevBtn').addEventListener('click', function () { step(-1); });
+        $('#nextBtn').addEventListener('click', function () { step(1); });
+        $('#deliver-button').addEventListener('click', askSubmit);
+
+        document.addEventListener('click', function (e) {
+            var t = e.target;
+            var nav = t.closest('[data-nav]'); if (nav) { goTo(+nav.dataset.nav); return; }
+            var gp = t.closest('[data-goto-part]'); if (gp) { var i = +gp.dataset.gotoPart; var first = order.filter(function (n) { return Q[n].part === i; })[0]; first ? goTo(first) : showPart(i); return; }
+            if (t.closest('[data-close]') || t.id === 'results-modal') { closeModal(); return; }
+            var act = t.closest('[data-act]');
+            if (act) {
+                var a = act.dataset.act;
+                if (a === 'submit') submit(); else if (a === 'retry') retry();
+                else if (a === 'hl') highlight();
+                else if (a === 'clear') { if (menuTarget) unwrap(menuTarget); }
+                else if (a === 'clearall') $$('.highlight').forEach(unwrap);
+                hideMenu(); return;
+            }
+            if (!t.closest('#contextMenu')) hideMenu();
+            var anc = t.closest('.q-anchor');
+            if (anc) {
+                if (anc.classList.contains('multi-block')) goTo(+anc.dataset.qs.split(',')[0], true);
+                else goTo(+anc.dataset.q, t.tagName === 'INPUT' || t.tagName === 'SELECT' || t.tagName === 'LABEL' || !!t.closest('label'));
+            }
+        });
+        document.addEventListener('focusin', function (e) { var q = e.target.dataset && e.target.dataset.q; if (q && +q !== current) goTo(+q, true); });
+        document.addEventListener('input', updateIndicators);
+        document.addEventListener('change', function (e) {
+            var t = e.target;
+            if (t.type === 'checkbox') {
+                var all = $$('input[name="' + t.name + '"]'), g = Q[+t.name.slice(1)].group;
+                var max = g.qs.length, n = all.filter(function (c) { return c.checked; }).length;
+                all.forEach(function (c) { if (!c.checked) c.disabled = n >= max; });
+            }
+            updateIndicators();
+        });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') { closeModal(); hideMenu(); }
+        });
+
+        // highlight menu: on text selection in passage or questions text
+        document.addEventListener('mouseup', function (e) {
+            if (e.target.closest('#contextMenu')) return;
+            setTimeout(function () {
+                var sel = window.getSelection();
+                if (!sel.rangeCount || sel.isCollapsed) return;
+                var r = sel.getRangeAt(0);
+                var host = (r.commonAncestorContainer.nodeType === 1 ? r.commonAncestorContainer : r.commonAncestorContainer.parentNode);
+                if (host.closest('.tip-box, .explain-box')) return;
+                if (!host.closest('.reading-passage, .question-prompt, .tf-question-text, .summary-text, .match-box')) return;
+                savedRange = r.cloneRange(); menuTarget = null;
+                showMenu(e.clientX + 6, e.clientY + 6);
+            }, 10);
+        });
+        document.addEventListener('contextmenu', function (e) {
+            var h = e.target.closest('.highlight');
+            if (h) { e.preventDefault(); menuTarget = h; savedRange = null; showMenu(e.clientX, e.clientY); }
+        });
+
+        // resizers
+        $$('.resizer').forEach(function (rz) {
+            rz.addEventListener('mousedown', function (e) {
+                e.preventDefault();
+                var cont = rz.parentNode, left = cont.querySelector('.passage-panel'), right = cont.querySelector('.questions-panel');
+                function mv(ev) { var rc = cont.getBoundingClientRect(), x = Math.min(Math.max(ev.clientX - rc.left, 200), rc.width - 210); left.style.flex = '0 0 ' + x + 'px'; right.style.flex = '1 1 0'; }
+                function up() { document.removeEventListener('mousemove', mv); document.removeEventListener('mouseup', up); document.body.style.userSelect = ''; }
+                document.body.style.userSelect = 'none';
+                document.addEventListener('mousemove', mv); document.addEventListener('mouseup', up);
+            });
+        });
+
+        if (window.top === window.self) window.addEventListener('beforeunload', function (e) { if (!submitted && order.some(isAnswered)) { e.preventDefault(); e.returnValue = ''; } });
+    }
+
+    function init() {
+        build(); wire(); paint(); startTimer(); updateIndicators();
+        if (order.length) goTo(order[0], true);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+
+</script>
+</body>
+</html>
